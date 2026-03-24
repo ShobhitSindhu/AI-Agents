@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage Of AI</title>
+  <link rel="stylesheet" href="./stage-of-ai.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div>
+        <h1>Stage Of AI</h1>
+        <p class="subtitle">
+          Click Pipeline, Learning, or Merc Coverage on the left to change board ordering
+        </p>
+      </div>
+    </header>
+
+    <main class="board">
+      <section class="rail-section">
+        <div class="rail-row">
+          <button
+            id="pipelineLabel"
+            class="rail-label rail-label-pipeline active-order"
+            data-order="pipeline"
+            type="button"
+          >
+            <div class="rail-label-top">Pipeline</div>
+            <div class="rail-label-bottom">Stage / Name</div>
+          </button>
+
+          <div id="pipelineRail" class="rail-cells"></div>
+        </div>
+      </section>
+
+      <section class="rail-section">
+        <div class="rail-row">
+          <button
+            id="learningLabel"
+            class="rail-label rail-label-learning"
+            data-order="learning"
+            type="button"
+          >
+            <div class="rail-label-top">Learning</div>
+            <div class="rail-label-bottom">LS / Topic</div>
+          </button>
+
+          <div id="learningRail" class="rail-cells"></div>
+        </div>
+      </section>
+
+      <section class="rail-section">
+        <div class="rail-row">
+          <button
+            id="coverageLabel"
+            class="rail-label rail-label-coverage"
+            data-order="day"
+            type="button"
+          >
+            <div class="rail-label-top">Merc Coverage</div>
+            <div class="rail-label-bottom">Coverage / Where</div>
+          </button>
+
+          <div id="coverageRail" class="rail-cells"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./stage-of-ai.js"></script>
+</body>
+</html>

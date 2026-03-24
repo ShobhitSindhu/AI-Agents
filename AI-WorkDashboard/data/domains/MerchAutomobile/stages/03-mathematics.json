@@ -1,0 +1,55 @@
+{
+    "stageId": "mathematics",
+  
+    "title": "Mathematics Foundation",
+  
+    "intro": "After text processing, AI systems must represent language as numbers. Mathematics provides the tools needed to transform text and features into numerical representations that models can understand.",
+  
+    "meaning": "Artificial intelligence relies heavily on mathematics such as linear algebra, probability, statistics, and optimization. These tools allow machines to measure similarity, learn patterns, and make predictions.",
+  
+    "importance": "Without mathematical representation, machine learning models cannot process or learn from data. Vectors, matrices, and probability distributions form the backbone of modern AI systems.",
+  
+    "subtopics": [
+      "vectors",
+      "matrices",
+      "distance measurement",
+      "cosine similarity",
+      "probability",
+      "statistics",
+      "optimization"
+    ],
+  
+    "topicFlow": [
+      "clean text tokens",
+      "convert words to numbers",
+      "vector representation",
+      "matrix operations",
+      "similarity calculation",
+      "probability modeling"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Vector Example",
+        "text": "The complaint 'engine noise braking' can be converted into a vector representation such as [0.45, 0.12, 0.87]. This allows the AI system to compare complaints mathematically."
+      },
+  
+      "code-demo": {
+        "title": "Vector Representation Demo",
+        "text": "Example Python: Represent words as vectors using libraries like NumPy or embedding models."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Represent three automobile complaint sentences as vectors and compute their similarity."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Use Python and NumPy to create vectors for vehicle complaint keywords and calculate cosine similarity."
+      }
+  
+    }
+  
+  }

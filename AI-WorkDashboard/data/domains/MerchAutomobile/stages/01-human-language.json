@@ -1,0 +1,55 @@
+{
+    "stageId": "human-language",
+  
+    "title": "Human Language",
+  
+    "intro": "Human communication is the starting point of every AI system. Before machines can process information, they must first capture how humans naturally express problems, questions, and intentions.",
+  
+    "meaning": "Human language includes spoken words, written text, grammar, intent, context, and ambiguity. AI systems must first observe how humans describe issues before converting those expressions into structured data.",
+  
+    "importance": "If an AI system cannot correctly interpret human communication, every downstream stage such as text processing, machine learning, and LLM reasoning will fail. Therefore human language understanding is the foundation of the AI pipeline.",
+  
+    "subtopics": [
+      "spoken language",
+      "written language",
+      "intent",
+      "context",
+      "ambiguity",
+      "grammar",
+      "sentence structure"
+    ],
+  
+    "topicFlow": [
+      "customer complaint text",
+      "spoken problem description",
+      "written service request",
+      "understanding intent",
+      "identifying ambiguity",
+      "capturing raw user input"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Automobile Customer Query Example",
+        "text": "A customer might say: 'My car makes a strange noise when I brake.' This raw sentence is human language that the AI system must first capture before any processing can happen."
+      },
+  
+      "code-demo": {
+        "title": "Capturing Raw Text Input",
+        "text": "The first step in an AI pipeline is collecting raw user text. This might come from a mobile app, a support chat, or a service portal."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Write 5 different automobile service complaints in natural language. Try to include different ways customers might describe the same issue."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Collect 20 real automobile support queries from service records or online forums and categorize them by intent."
+      }
+  
+    }
+  
+  }

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning Pipeline Dockable</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --line:#d7deea;
+      --text:#152033;
+      --muted:#607089;
+      --accent:#4b3fcf;
+      --accent-soft:#f3f1ff;
+      --chip:#f7f6ff;
+      --chip-border:#cfc8ff;
+      --tree-line:#6a63d1;
+      --shadow:0 10px 28px rgba(15,23,42,0.08);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:18px;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f7f9fd 0%, #eef3fb 100%);
+      color:var(--text);
+    }
+
+    .container{
+      max-width:1600px;
+      margin:auto;
+    }
+
+    h1{
+      font-size:24px;
+      margin:0 0 8px 0;
+      letter-spacing:-0.02em;
+    }
+
+    .subtitle{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+      margin-bottom:14px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:var(--accent-soft);
+    }
+
+    .dock-layout{
+      display:grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+
+    .dock-panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      min-height:180px;
+      resize:both;
+      min-width:260px;
+      min-height:140px;
+    }
+
+    .dock-panel.floating{
+      position:fixed;
+      z-index:999;
+      width:420px;
+      height:320px;
+      top:90px;
+      left:90px;
+      resize:both;
+    }
+
+    .dock-panel.pinned{
+      outline:2px solid #8c84f5;
+    }
+
+    .panel-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      background:#fbfcff;
+      cursor:move;
+    }
+
+    .panel-title{
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .panel-actions{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+
+    .panel-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      border-radius:8px;
+      padding:4px 8px;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .panel-btn:hover{
+      background:#f8fbff;
+    }
+
+    .panel-body{
+      padding:12px;
+    }
+
+    .collapsed .panel-body{
+      display:none;
+    }
+
+    .tree-card .panel-body{
+      overflow-x:auto;
+    }
+
+    .pipeline-row{
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      flex-wrap:nowrap;
+      min-width:max-content;
+      padding-bottom:4px;
+    }
+
+    .pipeline-node-group{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      position:relative;
+      flex:0 0 auto;
+    }
+
+    .pipeline-node{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:6px;
+      padding:4px 8px;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+      white-space:nowrap;
+      display:flex;
+      align-items:center;
+      gap:5px;
+      transition:0.2s ease;
+      line-height:1.2;
+    }
+
+    .pipeline-node.active{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+
+    .pipeline-arrow{
+      font-size:12px;
+      color:#5c5c8a;
+      padding-top:4px;
+      flex:0 0 auto;
+      font-weight:700;
+    }
+
+    .caret{
+      font-size:10px;
+      width:10px;
+      text-align:center;
+    }
+
+    .inline-children{
+      margin-top:8px;
+      display:none;
+      flex-direction:column;
+      align-items:flex-start;
+      position:relative;
+      padding-left:16px;
+      min-width:150px;
+    }
+
+    .inline-children.open{
+      display:flex;
+    }
+
+    .inline-children::before{
+      content:"";
+      position:absolute;
+      left:6px;
+      top:0;
+      bottom:8px;
+      width:2px;
+      background:var(--tree-line);
+      border-radius:999px;
+    }
+
+    .inline-child-wrap{
+      position:relative;
+      margin:3px 0;
+      width:100%;
+    }
+
+    .inline-child-wrap::before{
+      content:"";
+      position:absolute;
+      left:-10px;
+      top:50%;
+      width:10px;
+      height:2px;
+      background:var(--tree-line);
+      transform:translateY(-50%);
+    }
+
+    .inline-child{
+      border:1px solid var(--chip-border);
+      background:var(--chip);
+      border-radius:5px;
+      padding:3px 6px;
+      font-size:10px;
+      color:#3a3570;
+      min-width:145px;
+      line-height:1.3;
+    }
+
+    .branch-caption{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .summary{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+      margin-bottom:12px;
+    }
+
+    .section-block{
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fbfdff;
+      margin-bottom:10px;
+    }
+
+    .section-title{
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .section-text{
+      font-size:12px;
+      line-height:1.65;
+      color:#334155;
+    }
+
+    .topic-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:8px;
+    }
+
+    .topic-chip{
+      display:inline-block;
+      background:var(--accent-soft);
+      padding:4px 7px;
+      border-radius:6px;
+      font-size:10px;
+      border:1px solid var(--chip-border);
+      color:#3a3570;
+    }
+
+    .code-tabs{
+      display:flex;
+      gap:8px;
+      margin:6px 0 12px 0;
+      flex-wrap:wrap;
+    }
+
+    .code-tab{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .code-tab.active{
+      background:#1f2d4d;
+      color:#fff;
+      border-color:#1f2d4d;
+    }
+
+    .code-card{
+      background:#08173d;
+      color:#f3f7ff;
+      padding:12px;
+      border-radius:10px;
+      font-family:Consolas, monospace;
+      font-size:11px;
+      min-height:220px;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    pre{
+      white-space:pre-wrap;
+      margin:0;
+      line-height:1.6;
+    }
+
+    .code-explain{
+      margin-top:12px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fbfdff;
+      color:#334155;
+      line-height:1.6;
+      font-size:12px;
+    }
+
+    .nav-row{
+      margin-top:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+    }
+
+    .nav-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:10px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:700;
+      color:var(--text);
+      font-size:11px;
+    }
+
+    .nav-btn:hover{
+      background:#f8fbff;
+    }
+
+    @media (max-width:1200px){
+      .dock-layout{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>NLP → ML → ANN → Transformers → LLM → AI Assistant</h1>
+    <div class="subtitle">
+      Compact interactive AI learning pipeline with richer concept explanations and Example + Workshop Point tabs.
+    </div>
+
+    <div class="dock-layout">
+
+      <div class="dock-panel tree-card" id="panel-tree">
+        <div class="panel-header">
+          <div class="panel-title">Tree View</div>
+          <div class="panel-actions">
+            <button class="panel-btn" onclick="toggleCollapse('panel-tree')">Collapse</button>
+            <button class="panel-btn" onclick="togglePin('panel-tree')">Pin</button>
+            <button class="panel-btn" onclick="toggleFloat('panel-tree')">Float</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="forwardTree"></div>
+          <div class="branch-caption" id="branchCaption"></div>
+        </div>
+      </div>
+
+      <div class="dock-panel" id="panel-explain">
+        <div class="panel-header">
+          <div class="panel-title">Explanation</div>
+          <div class="panel-actions">
+            <button class="panel-btn" onclick="toggleCollapse('panel-explain')">Collapse</button>
+            <button class="panel-btn" onclick="togglePin('panel-explain')">Pin</button>
+            <button class="panel-btn" onclick="toggleFloat('panel-explain')">Float</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <h2 id="conceptTitle" style="margin:0 0 8px 0;font-size:22px;"></h2>
+          <div class="summary" id="conceptSummary"></div>
+
+          <div class="section-block">
+            <div class="section-title">What it means</div>
+            <div class="section-text" id="conceptMeaning"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title">Why it matters in this AI pipeline</div>
+            <div class="section-text" id="conceptWhy"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title">Expanded topics</div>
+            <div class="topic-list" id="topicList"></div>
+          </div>
+
+          <div class="nav-row">
+            <button class="nav-btn" id="prevBtn">← Previous</button>
+            <button class="nav-btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dock-panel" id="panel-code">
+        <div class="panel-header">
+          <div class="panel-title">Code / Demo</div>
+          <div class="panel-actions">
+            <button class="panel-btn" onclick="toggleCollapse('panel-code')">Collapse</button>
+            <button class="panel-btn" onclick="togglePin('panel-code')">Pin</button>
+            <button class="panel-btn" onclick="toggleFloat('panel-code')">Float</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="summary">Switch between a practical example and a workshop teaching point.</div>
+          <div class="code-tabs" id="codeTabs"></div>
+          <div class="code-card">
+            <pre id="codeBlock"></pre>
+          </div>
+          <div class="code-explain" id="codeExplain"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        id: "human",
+        name: "Human Language",
+        summary: "Human Language is the starting point of the entire AI pipeline.",
+        meaning: "Humans use grammar, tone, ambiguity, and context. The machine cannot directly understand this human form as-is.",
+        why: "Every AI system begins here. If the user's words are misunderstood, everything later becomes weaker.",
+        topics: ["Spoken Language","Written Language","Grammar","Context","Ambiguity","Semantics","Intent"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `sentence = "My car engine is overheating"
+print(sentence)`,
+            explain: "This is raw human input before any NLP processing."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Human says:
+"My car engine is overheating"
+
+Machine challenge:
+Understand meaning, intent, and context`,
+            explain: "Use this to show that AI begins with understanding language, not just generating responses."
+          }
+        }
+      },
+      {
+        id: "nlp",
+        name: "Text Processing",
+        summary: "Raw language is cleaned and broken into useful pieces.",
+        meaning: "This includes tokenization, lowercasing, stopword removal, stemming, and lemmatization.",
+        why: "Without normalization and cleanup, the same meaning may look different to the machine.",
+        topics: ["Tokenization","Stopword Removal","Lowercasing","Cleaning","Stemming","Lemmatization","N-grams"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `text = "My car engine is overheating!!"
+tokens = text.lower().split()
+print(tokens)`,
+            explain: "This shows a simple beginning of text processing."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Raw Text
+→ Cleaning
+→ Lowercasing
+→ Tokenization
+→ Stopword Removal`,
+            explain: "Explain this like preparing raw material before manufacturing."
+          }
+        }
+      },
+      {
+        id: "math",
+        name: "Mathematics",
+        summary: "Language becomes measurable and computable.",
+        meaning: "Vectors, matrices, dot product, cosine similarity, statistics, and probability all sit here.",
+        why: "Modern AI cannot work on plain words. It needs numerical structures and transformations.",
+        topics: ["Vectors","Matrices","Linear Algebra","Dot Product","Cosine Similarity","Probability","Statistics"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `A = [1, 2, 3]
+B = [4, 5, 6]
+dot = sum(a * b for a, b in zip(A, B))
+print(dot)`,
+            explain: "Dot product is a basic but important operation behind many AI systems."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `word → vector
+sentence → matrix
+similarity → score`,
+            explain: "Mathematics is the hidden engine behind NLP, ML, and neural networks."
+          }
+        }
+      },
+      {
+        id: "features",
+        name: "Feature Representation",
+        summary: "Text is converted into structured model-friendly features.",
+        meaning: "This includes Bag of Words, TF-IDF, embeddings, sentence embeddings, and contextual embeddings.",
+        why: "Models learn from features, not from raw text directly.",
+        topics: ["Bag of Words","TF-IDF","Embeddings","Vocabulary","Sentence Embeddings"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `vocab = ["car", "engine", "battery", "overheating"]
+tokens = ["car", "engine", "overheating"]
+vector = [1 if word in tokens else 0 for word in vocab]
+print(vector)`,
+            explain: "This is a tiny Bag of Words example."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Question:
+How do we turn text into something the model can learn from?
+
+Answer:
+Feature Representation`,
+            explain: "This is the bridge between text processing and learning."
+          }
+        }
+      },
+      {
+        id: "ml",
+        name: "Machine Learning",
+        summary: "The system begins learning patterns from features.",
+        meaning: "This includes supervised learning, unsupervised learning, classification, regression, and clustering.",
+        why: "This is where the model starts predicting instead of just representing.",
+        topics: ["Supervised","Unsupervised","Classification","Regression","Clustering","Evaluation"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `training_example_1 = ("engine overheating", "engine issue")
+training_example_2 = ("battery not charging", "electrical issue")`,
+            explain: "This is a simplified supervised learning example."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Representation + Labels
+        ↓
+Pattern Learning
+        ↓
+Prediction`,
+            explain: "ML turns feature representation into useful decisions."
+          }
+        }
+      },
+      {
+        id: "ann",
+        name: "ANN",
+        summary: "Artificial Neural Networks learn more complex relationships.",
+        meaning: "Each neuron applies weighted sums, bias, and activation functions across layers.",
+        why: "ANNs learn nonlinear patterns better than many traditional models.",
+        topics: ["Neurons","Weights","Bias","Activation","Forward Propagation","Backpropagation"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `x1, x2, x3 = 1, 0, 1
+w1, w2, w3 = 0.8, 0.2, 0.9
+b = 0.1
+z = x1*w1 + x2*w2 + x3*w3 + b
+print(z)`,
+            explain: "This is the core computation of a neuron."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Input × Weight
+   + Bias
+     ↓
+ Activation`,
+            explain: "ANNs are repeated weighted computations trained to reduce error."
+          }
+        }
+      },
+      {
+        id: "transformers",
+        name: "Transformers",
+        summary: "Transformers are the modern architecture behind LLMs.",
+        meaning: "They use self-attention, multi-head attention, and positional encoding.",
+        why: "Transformers solved many limitations of earlier NLP architectures.",
+        topics: ["Attention","Self Attention","Multi Head","Positional Encoding","Context"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `Q = "query vectors"
+K = "key vectors"
+V = "value vectors"
+print("attention(Q, K, V)")`,
+            explain: "This is a conceptual view of transformer attention."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Sentence:
+"The car stopped because the battery was dead"
+
+Important relation:
+car ↔ battery ↔ dead`,
+            explain: "Transformers capture long-range contextual relationships."
+          }
+        }
+      },
+      {
+        id: "llm",
+        name: "LLM",
+        summary: "Large Language Models are transformer-based systems trained at huge scale.",
+        meaning: "They learn by next-token prediction over massive text corpora.",
+        why: "LLMs are the layer where the system becomes broadly capable.",
+        topics: ["GPT","LLaMA","Next Token Prediction","Inference","Training Data","Parameters"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `prompt = "Engine overheating can be caused by"
+print(prompt)`,
+            explain: "The model predicts likely next tokens from the prompt."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Tokens
+→ Embeddings
+→ Transformer Layers
+→ Probability
+→ Next Token`,
+            explain: "Use this to explain how generation works step by step."
+          }
+        }
+      },
+      {
+        id: "assistant",
+        name: "AI Assistant",
+        summary: "This is the application layer where the model becomes a useful product.",
+        meaning: "A useful assistant combines the LLM with prompts, context, formatting, retrieval, and workflow logic.",
+        why: "This is what users and businesses actually interact with.",
+        topics: ["Prompt Engineering","Context Injection","Knowledge Retrieval","Formatting","Automation","Workflow"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `user_query = "My car engine is overheating"
+
+prompt = """
+You are an automobile support assistant.
+Respond with:
+1. Problem
+2. Possible Causes
+3. Recommended Action
+"""`,
+            explain: "Prompting turns the model into a structured assistant."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Raw LLM
+   +
+Prompt
+   +
+Context
+   +
+Workflow
+   =
+AI Assistant`,
+            explain: "This is the final enterprise-ready mental model for students."
+          }
+        }
+      }
+    ];
+
+    let selectedIndex = 0;
+    let activeTab = "example";
+
+    const expandedState = {};
+    stages.forEach(s => expandedState[s.id] = false);
+
+    const forwardTree = document.getElementById("forwardTree");
+    const branchCaption = document.getElementById("branchCaption");
+    const conceptTitle = document.getElementById("conceptTitle");
+    const conceptSummary = document.getElementById("conceptSummary");
+    const conceptMeaning = document.getElementById("conceptMeaning");
+    const conceptWhy = document.getElementById("conceptWhy");
+    const topicList = document.getElementById("topicList");
+    const codeTabs = document.getElementById("codeTabs");
+    const codeBlock = document.getElementById("codeBlock");
+    const codeExplain = document.getElementById("codeExplain");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function toggleStage(index){
+      const stage = stages[index];
+      expandedState[stage.id] = !expandedState[stage.id];
+      selectedIndex = index;
+      activeTab = "example";
+      renderAll();
+    }
+
+    function renderTree(){
+      let html = `<div class="pipeline-row">`;
+
+      stages.forEach((stage,index)=>{
+        const expanded = expandedState[stage.id];
+        const selected = index === selectedIndex;
+
+        html += `
+          <div class="pipeline-node-group">
+            <button class="pipeline-node ${selected ? 'active' : ''}" onclick="toggleStage(${index})">
+              <span>${stage.name}</span>
+              <span class="caret">${expanded ? '▾' : '▸'}</span>
+            </button>
+
+            <div class="inline-children ${expanded ? 'open' : ''}">
+              ${stage.topics.map(topic => `
+                <div class="inline-child-wrap">
+                  <div class="inline-child">${topic}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        if(index < stages.length - 1){
+          html += `<div class="pipeline-arrow">→</div>`;
+        }
+      });
+
+      html += `</div>`;
+      forwardTree.innerHTML = html;
+      branchCaption.innerText = stages[selectedIndex].name + " is the currently selected stage. Expanded nodes stay open until collapsed.";
+    }
+
+    function renderConcept(){
+      const stage = stages[selectedIndex];
+
+      conceptTitle.innerText = stage.name;
+      conceptSummary.innerText = stage.summary;
+      conceptMeaning.innerText = stage.meaning;
+      conceptWhy.innerText = stage.why;
+
+      topicList.innerHTML = "";
+      stage.topics.forEach(t=>{
+        const el = document.createElement("div");
+        el.className = "topic-chip";
+        el.innerText = t;
+        topicList.appendChild(el);
+      });
+    }
+
+    function renderCode(){
+      const stage = stages[selectedIndex];
+      const tabData = stage.tabs[activeTab];
+
+      codeTabs.innerHTML = "";
+
+      Object.keys(stage.tabs).forEach(key=>{
+        const btn = document.createElement("button");
+        btn.className = "code-tab" + (key === activeTab ? " active" : "");
+        btn.innerText = stage.tabs[key].label;
+        btn.onclick = () => {
+          activeTab = key;
+          renderCode();
+        };
+        codeTabs.appendChild(btn);
+      });
+
+      codeBlock.innerText = tabData.code;
+      codeExplain.innerText = tabData.explain;
+    }
+
+    function renderAll(){
+      renderTree();
+      renderConcept();
+      renderCode();
+    }
+
+    prevBtn.onclick = () => {
+      if(selectedIndex > 0){
+        selectedIndex--;
+        activeTab = "example";
+        renderAll();
+      }
+    };
+
+    nextBtn.onclick = () => {
+      if(selectedIndex < stages.length - 1){
+        selectedIndex++;
+        activeTab = "example";
+        renderAll();
+      }
+    };
+
+    function toggleCollapse(id){
+      document.getElementById(id).classList.toggle('collapsed');
+    }
+
+    function togglePin(id){
+      document.getElementById(id).classList.toggle('pinned');
+    }
+
+    function toggleFloat(id){
+      const panel = document.getElementById(id);
+      panel.classList.toggle('floating');
+      makeDraggable(panel);
+    }
+
+    function makeDraggable(panel){
+      const header = panel.querySelector('.panel-header');
+      let isDown = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      header.onmousedown = function(e){
+        if(!panel.classList.contains('floating')) return;
+        isDown = true;
+        offsetX = e.clientX - panel.offsetLeft;
+        offsetY = e.clientY - panel.offsetTop;
+      };
+
+      document.onmouseup = function(){
+        isDown = false;
+      };
+
+      document.onmousemove = function(e){
+        if(!isDown || !panel.classList.contains('floating')) return;
+        panel.style.left = (e.clientX - offsetX) + 'px';
+        panel.style.top = (e.clientY - offsetY) + 'px';
+      };
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

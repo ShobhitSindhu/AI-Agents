@@ -1,0 +1,55 @@
+{
+    "stageId": "ann",
+  
+    "title": "Artificial Neural Networks",
+  
+    "intro": "Artificial Neural Networks (ANN) are machine learning models inspired by the structure of the human brain. They consist of layers of interconnected neurons that learn patterns from data.",
+  
+    "meaning": "Neural networks process input features through multiple layers of neurons. Each neuron applies weights and activation functions to transform the data. This allows the model to learn complex relationships that traditional machine learning models may struggle to capture.",
+  
+    "importance": "Neural networks enable modern AI systems to handle complex tasks such as speech recognition, image processing, and natural language understanding. They form the foundation for deep learning and modern AI breakthroughs.",
+  
+    "subtopics": [
+      "neurons",
+      "weights and biases",
+      "activation functions",
+      "hidden layers",
+      "forward propagation",
+      "backpropagation",
+      "gradient descent"
+    ],
+  
+    "topicFlow": [
+      "input features",
+      "neuron computation",
+      "hidden layer transformation",
+      "activation functions",
+      "output prediction",
+      "error correction using backpropagation"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Vehicle Issue Neural Network",
+        "text": "A neural network can learn patterns in vehicle complaint data and predict the likely cause of the issue based on historical service records."
+      },
+  
+      "code-demo": {
+        "title": "Simple Neural Network Example",
+        "text": "Using Python libraries such as TensorFlow or PyTorch, we can train a neural network to classify automobile complaints into different issue categories."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Draw a neural network diagram with input nodes representing complaint features and output nodes representing issue categories."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Build a simple neural network model using TensorFlow that predicts the category of vehicle complaints."
+      }
+  
+    }
+  
+  }

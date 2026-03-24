@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP to AI Assistant Forward Tree Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --line: #d7deea;
+      --text: #152033;
+      --muted: #607089;
+      --accent: #1e293b;
+      --accent-soft: #eef3fb;
+      --chip: #fbfcfe;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f7f9fd 0%, #eef3fb 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 1150px;
+      font-size: 15px;
+    }
+
+    .teacher-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .tree-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .tree-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tree-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .forward-tree {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 16px 0 24px;
+    }
+
+    .forward-tree-inner {
+      min-width: 1500px;
+      position: relative;
+      padding: 40px 20px 140px;
+      min-height: 340px;
+    }
+
+    .forward-main-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+      flex-wrap: nowrap;
+    }
+
+    .forward-node-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .forward-node {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: 0.2s ease;
+    }
+
+    .forward-node:hover {
+      background: #f8fbff;
+      transform: translateY(-1px);
+    }
+
+    .forward-node.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .forward-arrow {
+      color: #64748b;
+      font-size: 18px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .branch-cluster {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .branch-item-box {
+      position: absolute;
+      min-width: 170px;
+      max-width: 220px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #334155;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      line-height: 1.4;
+    }
+
+    .branch-line {
+      position: absolute;
+      background: #cfd8e6;
+      transform-origin: left center;
+      height: 2px;
+    }
+
+    .branch-caption {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      min-height: 520px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-text {
+      color: #334155;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .topic-chip {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: #fff;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .code-tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .code-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .code-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      overflow: auto;
+      min-height: 300px;
+      border: 1px solid #0b1220;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+
+    .code-explain {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      color: #334155;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .nav-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-btn:hover {
+      background: #f8fbff;
+    }
+
+    @media (max-width: 1100px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 14px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .panel h2 {
+        font-size: 24px;
+      }
+
+      .topic-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>NLP → ML → ANN → Transformers → LLM → AI Assistant</h1>
+      <p>
+        This version uses a forward-mode tree. The main learning path stays left to right, and the selected stage expands around itself like a concept hub. Below, the left side explains the concept and the right side shows code or a small demo.
+      </p>
+      <div class="teacher-note">
+        Suggested workshop flow: click one topic at a time, explain the concept, show the branch expansion near that stage, discuss the code, then move to the next stage using Previous / Next.
+      </div>
+    </section>
+
+    <section class="tree-card">
+      <div class="tree-title">Interactive Forward Tree View</div>
+      <div class="tree-subtitle">Click any stage below. Its related concepts branch from that stage in forward mode.</div>
+      <div id="forwardTree"></div>
+      <div class="branch-caption" id="branchCaption"></div>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <h2 id="conceptTitle">Human Language</h2>
+        <div class="summary" id="conceptSummary"></div>
+
+        <div class="section-block">
+          <div class="section-title">What it means</div>
+          <div class="section-text" id="conceptMeaning"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">Why it matters in this AI pipeline</div>
+          <div class="section-text" id="conceptWhy"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">Expanded topics</div>
+          <div class="topic-list" id="topicList"></div>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← Previous</button>
+          <button class="nav-btn" id="nextBtn">Next →</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Code / Demo</h2>
+        <div class="summary">A small code or pseudo-demo for the currently selected topic.</div>
+
+        <div class="code-tabs" id="codeTabs"></div>
+
+        <div class="code-card">
+          <pre id="codeBlock"></pre>
+        </div>
+
+        <div class="code-explain" id="codeExplain"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        id: 'human',
+        name: 'Human Language',
+        summary: 'This is the raw input from people before any machine processing starts.',
+        meaning: 'Humans naturally use grammar, tone, ambiguity, and context. A sentence can mean different things in different situations. The machine cannot directly understand this human form as-is.',
+        why: "Every AI system starts here. If we do not correctly capture the user's words and intent, the rest of the pipeline becomes weaker.",
+        topics: ['Spoken Language', 'Written Language', 'Grammar', 'Context', 'Ambiguity', 'Synonyms / Semantics'],
+        codes: {
+          view1: {
+            label: 'Example',
+            code: `sentence = "My car engine is overheating"
+print(sentence)`,
+            explain: 'At this stage, the sentence is still plain human language. The system has not yet broken it into tokens or numbers.'
+          },
+          view2: {
+            label: 'Workshop Point',
+            code: `Human says:
+"My car engine is overheating"
+
+Machine challenge:
+Understand meaning, intent, and context`,
+            explain: 'This is a discussion point for class. Humans understand this naturally, but machines still need several processing steps.'
+          }
+        }
+      },
+      {
+        id: 'nlp',
+        name: 'Text Processing (NLP Basics)',
+        summary: 'The sentence is cleaned and broken into useful units.',
+        meaning: 'This stage includes tokenization, lowercasing, stopword removal, and similar preprocessing. It turns raw language into structured text pieces.',
+        why: 'Without text processing, even small changes in punctuation, casing, or phrasing can confuse the system.',
+        topics: ['Tokenization', 'Sentence Segmentation', 'Stopword Removal', 'Text Cleaning', 'Lowercasing', 'Punctuation Removal', 'Stemming', 'Lemmatization', 'N-grams'],
+        codes: {
+          view1: {
+            label: 'Python',
+            code: `text = "My car engine is overheating"
+tokens = text.lower().split()
+print(tokens)
+
+# Output
+# ['my', 'car', 'engine', 'is', 'overheating']`,
+            explain: 'This simple example shows tokenization using split(). In real NLP libraries, tokenization is more advanced.'
+          },
+          view2: {
+            label: 'Stopwords',
+            code: `tokens = ['my', 'car', 'engine', 'is', 'overheating']
+stopwords = {'my', 'is'}
+filtered = [t for t in tokens if t not in stopwords]
+print(filtered)
+
+# ['car', 'engine', 'overheating']`,
+            explain: 'Removing stopwords helps preserve the stronger signal words that carry more meaning for the task.'
+          }
+        }
+      },
+      {
+        id: 'math',
+        name: 'Mathematics',
+        summary: 'Language is now prepared to be represented numerically.',
+        meaning: 'Vectors, matrices, dot products, cosine similarity, and probability all sit here. Mathematics is how the machine measures relationships between language units.',
+        why: 'Modern AI cannot operate on raw words alone. It needs numbers, similarity measures, and transformations.',
+        topics: ['Vectors', 'Matrices', 'Linear Algebra', 'Dot Product', 'Cosine Similarity', 'Distance Metrics', 'Probability', 'Statistics'],
+        codes: {
+          view1: {
+            label: 'Dot Product',
+            code: `A = [1, 2, 3]
+B = [4, 5, 6]
+dot = sum(a*b for a, b in zip(A, B))
+print(dot)
+
+# 32`,
+            explain: 'Dot product is one of the most basic operations behind similarity and neural computations.'
+          },
+          view2: {
+            label: 'Cosine Similarity',
+            code: `import math
+
+A = [1, 1, 0]
+B = [1, 0, 1]
+
+dot = sum(a*b for a, b in zip(A, B))
+magA = math.sqrt(sum(a*a for a in A))
+magB = math.sqrt(sum(b*b for b in B))
+cos_sim = dot / (magA * magB)
+print(round(cos_sim, 4))`,
+            explain: 'Cosine similarity measures how close two vectors point in the same direction. It is widely used in NLP and embeddings.'
+          }
+        }
+      },
+      {
+        id: 'features',
+        name: 'Feature Representation',
+        summary: 'The cleaned text is turned into features a model can actually consume.',
+        meaning: 'This includes one-hot encoding, Bag of Words, TF-IDF, and embeddings. The main question here is: how do we represent text numerically?',
+        why: 'A good representation strongly affects what a model can learn. Sparse counts and dense embeddings behave very differently.',
+        topics: ['Vocabulary Building', 'One-Hot Encoding', 'Bag of Words', 'TF-IDF', 'Word Embeddings', 'Sentence Embeddings', 'Contextual Embeddings'],
+        codes: {
+          view1: {
+            label: 'Bag of Words',
+            code: `vocab = ['car', 'engine', 'overheating', 'battery']
+tokens = ['car', 'engine', 'overheating']
+vector = [1 if word in tokens else 0 for word in vocab]
+print(vector)
+
+# [1, 1, 1, 0]`,
+            explain: 'This is a tiny Bag of Words style vector. It shows whether a word from the vocabulary is present in the sentence.'
+          },
+          view2: {
+            label: 'Embedding Idea',
+            code: `engine  -> [0.23, 0.91, 0.14]
+motor   -> [0.22, 0.89, 0.15]
+battery -> [0.78, 0.11, 0.63]`,
+            explain: 'Embeddings place semantically similar words near each other in vector space. Engine and motor are close; battery is different.'
+          }
+        }
+      },
+      {
+        id: 'ml',
+        name: 'Machine Learning',
+        summary: 'The model starts learning patterns from the features.',
+        meaning: 'This level covers classification, regression, and clustering. Once text is represented numerically, a learning algorithm can predict categories or group similar examples.',
+        why: 'This is where the system transitions from representation into actual learned decision making.',
+        topics: ['Supervised Learning', 'Unsupervised Learning', 'Classification', 'Regression', 'Clustering', 'Feature Engineering', 'Model Training', 'Model Evaluation'],
+        codes: {
+          view1: {
+            label: 'Classification Idea',
+            code: `Input sentence:  "engine overheating"
+Label:           "engine issue"
+
+Input sentence:  "battery not charging"
+Label:           "electrical issue"`,
+            explain: 'This is the basic supervised learning idea: examples go in with correct labels, and the model learns the mapping.'
+          },
+          view2: {
+            label: 'Clustering Idea',
+            code: `Group 1: engine overheating, engine knocking, coolant leak
+Group 2: battery dead, battery not charging, alternator issue`,
+            explain: 'Clustering groups similar text examples together even when explicit labels are not provided.'
+          }
+        }
+      },
+      {
+        id: 'ann',
+        name: 'Artificial Neural Networks',
+        summary: 'Neural networks learn more complex relationships through weighted connections.',
+        meaning: 'ANNs use neurons, weights, bias, activation functions, and layers. They learn nonlinear patterns that simpler models may miss.',
+        why: 'This is a major bridge from classical ML into modern deep learning and language modeling.',
+        topics: ['Neurons', 'Weighted Sum', 'Bias', 'Activation Function', 'Hidden Layers', 'Forward Propagation', 'Backpropagation', 'Loss Functions'],
+        codes: {
+          view1: {
+            label: 'Neuron Math',
+            code: `x1, x2, x3 = 1, 0, 1
+w1, w2, w3 = 0.8, 0.2, 0.9
+b = 0.1
+
+z = x1*w1 + x2*w2 + x3*w3 + b
+print(z)`,
+            explain: 'A neuron computes a weighted sum plus bias. This is one of the core mathematical operations behind neural networks.'
+          },
+          view2: {
+            label: 'Activation',
+            code: `def relu(x):
+    return max(0, x)
+
+print(relu(-3))
+print(relu(2.5))`,
+            explain: 'Activation functions such as ReLU help networks learn nonlinear patterns instead of only straight-line relationships.'
+          }
+        }
+      },
+      {
+        id: 'deep',
+        name: 'Deep Learning',
+        summary: 'Deep learning stacks multiple neural layers to build richer abstractions.',
+        meaning: 'This stage includes deep neural networks, representation learning, and sequence models like RNN, LSTM, and GRU.',
+        why: 'Depth allows the system to capture more complex structure and sequence behavior than shallow models.',
+        topics: ['Deep Neural Networks', 'Representation Learning', 'Word Embedding Layers', 'Sequence Models', 'RNN', 'LSTM', 'GRU'],
+        codes: {
+          view1: {
+            label: 'Layered Idea',
+            code: `Input Layer
+   ↓
+Hidden Layer 1
+   ↓
+Hidden Layer 2
+   ↓
+Output Layer`,
+            explain: 'The word deep means multiple hidden layers. Each layer can learn a different level of abstraction.'
+          },
+          view2: {
+            label: 'Sequence Idea',
+            code: `car → engine → overheating
+
+Order matters.`,
+            explain: 'Deep learning models for language often care about the order of words, not just whether the words are present.'
+          }
+        }
+      },
+      {
+        id: 'transformers',
+        name: 'Transformers',
+        summary: 'Transformers use attention to understand context across the full sequence.',
+        meaning: 'Self-attention, multi-head attention, and positional encoding allow the model to relate each token to the others and understand long-range context.',
+        why: 'Transformers solved many of the limitations of earlier sequence models and made modern LLMs practical.',
+        topics: ['Attention Mechanism', 'Self Attention', 'Multi-Head Attention', 'Positional Encoding', 'Encoder-Decoder Pattern', 'Context Learning', 'Parallel Processing'],
+        codes: {
+          view1: {
+            label: 'Attention Idea',
+            code: `Sentence: "The car stopped because the battery was dead"
+
+Important relation:
+car ↔ battery ↔ dead`,
+            explain: 'Attention lets the model decide which words matter most to each other in a sentence.'
+          },
+          view2: {
+            label: 'Token Relation View',
+            code: `token_1 attends to token_4
+token_2 attends to token_5
+token_3 attends to token_3`,
+            explain: 'In self-attention, each token can look at other tokens and build a context-aware representation.'
+          }
+        }
+      },
+      {
+        id: 'llm',
+        name: 'Large Language Models',
+        summary: 'LLMs are huge transformer-based systems trained on massive text corpora.',
+        meaning: 'Models like GPT, LLaMA, and Mistral are trained to predict the next token. Over time, they internalize syntax, patterns, facts, and response styles.',
+        why: 'This is the level where the model becomes general-purpose enough to answer, explain, summarize, and assist across many tasks.',
+        topics: ['GPT', 'LLaMA', 'Mistral', 'BERT', 'Massive Training Data', 'Billions of Parameters', 'Next Token Prediction'],
+        codes: {
+          view1: {
+            label: 'Next Token Idea',
+            code: `Input:  "Engine overheating can be caused by"
+
+Model predicts likely next tokens:
+- low
+- coolant
+- level`,
+            explain: 'The core training idea behind many LLMs is next-token prediction repeated across huge datasets.'
+          },
+          view2: {
+            label: 'LLM Stack',
+            code: `Tokens
+  ↓
+Embeddings
+  ↓
+Transformer Layers
+  ↓
+Probability Distribution
+  ↓
+Next Token`,
+            explain: 'This is a compact under-the-hood view of how an LLM processes text during generation.'
+          }
+        }
+      },
+      {
+        id: 'assistant',
+        name: 'AI Assistant',
+        summary: 'The model becomes a real application when combined with prompts, context, and workflow logic.',
+        meaning: 'Prompt engineering, retrieval, and response formatting turn the LLM into something useful for a business scenario such as a vehicle support assistant.',
+        why: 'This is the final applied layer that trainees can directly relate to real-world enterprise systems.',
+        topics: ['Prompt Engineering', 'Context Injection', 'Knowledge Retrieval', 'Response Generation', 'Task Automation', 'Vehicle Support Query Engine'],
+        codes: {
+          view1: {
+            label: 'Prompt Example',
+            code: `You are an automobile support assistant.
+Respond using:
+1. Problem
+2. Possible Causes
+3. Recommended Action`,
+            explain: 'A structured prompt helps control the behavior and response format of the assistant.'
+          },
+          view2: {
+            label: 'Flow',
+            code: `User Query
+  ↓
+Prompt Template
+  ↓
+LLM
+  ↓
+Structured Support Response`,
+            explain: 'This is the application-level view of your Day 1 workshop project: the Vehicle Support Query Assistant.'
+          }
+        }
+      }
+    ];
+
+    let selectedIndex = 0;
+    let activeCodeKey = 'view1';
+
+    const forwardTree = document.getElementById('forwardTree');
+    const branchCaption = document.getElementById('branchCaption');
+    const conceptTitle = document.getElementById('conceptTitle');
+    const conceptSummary = document.getElementById('conceptSummary');
+    const conceptMeaning = document.getElementById('conceptMeaning');
+    const conceptWhy = document.getElementById('conceptWhy');
+    const topicList = document.getElementById('topicList');
+    const codeTabs = document.getElementById('codeTabs');
+    const codeBlock = document.getElementById('codeBlock');
+    const codeExplain = document.getElementById('codeExplain');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function getNodePositions() {
+      const positions = [];
+      const nodeEls = document.querySelectorAll('.forward-node-wrap');
+      nodeEls.forEach((el) => {
+        positions.push({
+          left: el.offsetLeft,
+          top: el.offsetTop,
+          width: el.offsetWidth,
+          height: el.offsetHeight
+        });
+      });
+      return positions;
+    }
+
+    function selectStage(index) {
+      selectedIndex = index;
+      activeCodeKey = Object.keys(stages[selectedIndex].codes)[0];
+      renderAll();
+    }
+
+    function renderTree() {
+      let html = `
+        <div class="forward-tree">
+          <div class="forward-tree-inner" id="forwardTreeInner">
+            <div class="forward-main-row">
+      `;
+
+      stages.forEach((item, index) => {
+        html += `
+          <div class="forward-node-wrap">
+            <button class="forward-node ${index === selectedIndex ? 'active' : ''}" onclick="selectStage(${index})">
+              ${item.name}
+            </button>
+          </div>
+        `;
+
+        if (index < stages.length - 1) {
+          html += `<div class="forward-arrow">→</div>`;
+        }
+      });
+
+      html += `
+            </div>
+            <div class="branch-cluster" id="branchCluster"></div>
+          </div>
+        </div>
+      `;
+
+      forwardTree.innerHTML = html;
+
+      requestAnimationFrame(() => {
+        renderForwardBranches();
+      });
+    }
+
+    function renderForwardBranches() {
+      const cluster = document.getElementById('branchCluster');
+      const positions = getNodePositions();
+      const stage = stages[selectedIndex];
+      const selected = positions[selectedIndex];
+
+      if (!cluster || !selected) return;
+
+      const nodeCenterX = selected.left + selected.width / 2;
+      const nodeCenterY = selected.top + selected.height / 2;
+
+      const offsets = [
+        { x: -260, y: -130 },
+        { x: -210, y: -50 },
+        { x: -180, y: 40 },
+        { x: -220, y: 125 },
+        { x: 220, y: -55 },
+        { x: 250, y: 50 },
+        { x: 240, y: 140 },
+        { x: -230, y: 210 },
+        { x: 230, y: 220 }
+      ];
+
+      let branchHtml = '';
+
+      stage.topics.forEach((topic, i) => {
+        const off = offsets[i] || { x: 260 + (i - 8) * 25, y: 160 + (i - 8) * 45 };
+        const boxX = nodeCenterX + off.x;
+        const boxY = nodeCenterY + off.y;
+
+        const lineStartX = nodeCenterX;
+        const lineStartY = nodeCenterY;
+        const lineEndX = boxX + 90;
+        const lineEndY = boxY + 20;
+
+        const dx = lineEndX - lineStartX;
+        const dy = lineEndY - lineStartY;
+        const length = Math.sqrt(dx * dx + dy * dy);
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+        branchHtml += `
+          <div class="branch-line"
+               style="
+                 left:${lineStartX}px;
+                 top:${lineStartY}px;
+                 width:${length}px;
+                 transform: rotate(${angle}deg);
+               ">
+          </div>
+          <div class="branch-item-box"
+               style="
+                 left:${boxX}px;
+                 top:${boxY}px;
+               ">
+            ${topic}
+          </div>
+        `;
+      });
+
+      cluster.innerHTML = branchHtml;
+      branchCaption.textContent = stage.name + ' is acting as the current concept hub in the learning pipeline.';
+    }
+
+    function renderConcept() {
+      const stage = stages[selectedIndex];
+      conceptTitle.textContent = stage.name;
+      conceptSummary.textContent = stage.summary;
+      conceptMeaning.textContent = stage.meaning;
+      conceptWhy.textContent = stage.why;
+
+      topicList.innerHTML = '';
+      stage.topics.forEach(topic => {
+        const chip = document.createElement('div');
+        chip.className = 'topic-chip';
+        chip.textContent = topic;
+        topicList.appendChild(chip);
+      });
+    }
+
+    function renderCode() {
+      const stage = stages[selectedIndex];
+      const entries = Object.entries(stage.codes);
+
+      codeTabs.innerHTML = '';
+      entries.forEach(([key, item]) => {
+        const tab = document.createElement('button');
+        tab.className = 'code-tab' + (key === activeCodeKey ? ' active' : '');
+        tab.textContent = item.label;
+        tab.addEventListener('click', () => {
+          activeCodeKey = key;
+          renderCode();
+        });
+        codeTabs.appendChild(tab);
+      });
+
+      const selectedCode = stage.codes[activeCodeKey];
+      codeBlock.textContent = selectedCode.code;
+      codeExplain.textContent = selectedCode.explain;
+    }
+
+    function renderAll() {
+      renderTree();
+      renderConcept();
+      renderCode();
+
+      prevBtn.disabled = selectedIndex === 0;
+      nextBtn.disabled = selectedIndex === stages.length - 1;
+      prevBtn.style.opacity = selectedIndex === 0 ? '0.5' : '1';
+      nextBtn.style.opacity = selectedIndex === stages.length - 1 ? '0.5' : '1';
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (selectedIndex > 0) {
+        selectedIndex -= 1;
+        activeCodeKey = Object.keys(stages[selectedIndex].codes)[0];
+        renderAll();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (selectedIndex < stages.length - 1) {
+        selectedIndex += 1;
+        activeCodeKey = Object.keys(stages[selectedIndex].codes)[0];
+        renderAll();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

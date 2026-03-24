@@ -1,0 +1,262 @@
+{
+    "title": "AI Intelligence Pipeline",
+    "subtitle": "Human Language → NLP → Machine Learning → Neural Networks → Transformers → LLM → AI Assistants",
+    "intro": "An interactive roadmap showing how raw human language is transformed into intelligent AI assistants through progressive layers of computation, learning, and reasoning.",
+    "stages": [
+      {
+        "id": "human",
+        "name": "Human Language",
+        "summary": "Human Language is the starting point of the entire AI pipeline. It represents the natural way people communicate through words, grammar, meaning, tone, and context.",
+        "meaning": "Humans speak and write using language that is rich, flexible, and often ambiguous. A sentence may contain direct meaning, implied meaning, emotional tone, and contextual dependency. For example, the sentence 'My car is dying' may not literally mean death; it may suggest a battery problem, engine issue, or emotional exaggeration. Machines cannot directly understand this human form. To a computer, language is initially just raw text or symbols with no built-in meaning.",
+        "why": "This stage matters because every AI system that works with text, chat, speech, support queries, or documents begins here. If the system does not capture the user's words correctly, or if it misunderstands intent, then every later stage becomes weaker. In enterprise AI systems, bad input understanding leads to bad search, bad classification, bad reasoning, and poor final responses.",
+        "topics": [
+          "Spoken Language",
+          "Written Language",
+          "Grammar",
+          "Context",
+          "Ambiguity",
+          "Semantics",
+          "Intent",
+          "Meaning"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "sentence = \"My car engine is overheating\"\nprint(sentence)\n\n# At this point the machine only sees raw text.\n# It does not yet understand context, intent, or meaning.",
+            "explain": "This example shows raw human language before any NLP processing begins. The text is still unstructured from the machine's point of view. The system has not yet tokenized it, cleaned it, converted it into vectors, or inferred the user's actual problem."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Human says:\n\"My car engine is overheating\"\n\nMachine challenge:\nUnderstand meaning, intent, and context",
+            "explain": "Use this to explain that the first challenge in AI is not generation, but understanding. Humans interpret language naturally; machines require many structured steps before meaning becomes computable."
+          }
+        }
+      },
+      {
+        "id": "nlp",
+        "name": "Text Processing",
+        "summary": "Text Processing is the stage where raw language is cleaned, standardized, and broken into smaller usable parts so that machines can begin working with it.",
+        "meaning": "This stage includes tokenization, stopword removal, lowercasing, punctuation removal, stemming, and lemmatization. The goal is to reduce noise and extract the most meaningful textual units. For example, the sentence 'My car engine is overheating!!' may become tokens like ['car', 'engine', 'overheating']. This stage transforms messy human language into structured input suitable for mathematical and machine learning operations.",
+        "why": "Without text processing, the same meaning written in slightly different ways would appear completely different to the machine. For example, 'Engine overheating', 'engine Overheating', and 'ENGINE overheating!!' may all look different unless normalized. This stage improves consistency, reduces noise, and increases the quality of the features used in later ML or deep learning models.",
+        "topics": [
+          "Tokenization",
+          "Stopword Removal",
+          "Lowercasing",
+          "Cleaning",
+          "Punctuation Removal",
+          "Stemming",
+          "Lemmatization",
+          "Sentence Segmentation",
+          "N-grams"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "text = \"My car engine is overheating!!\"\n\ncleaned = text.lower()\ntokens = cleaned.split()\n\nprint(cleaned)\nprint(tokens)\n\n# Output:\n# my car engine is overheating!!\n# ['my', 'car', 'engine', 'is', 'overheating!!']",
+            "explain": "This simple example demonstrates the beginning of text processing. First we normalize by converting to lowercase. Then we tokenize by splitting into word units. In real NLP systems, additional steps such as punctuation removal, stopword filtering, stemming, and lemmatization are also performed."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Think like a preprocessing pipeline:\n\nRaw text\n→ Cleaning\n→ Lowercasing\n→ Tokenization\n→ Stopword removal\n→ Root-word normalization",
+            "explain": "Explain to learners that text processing is like preparing raw material before manufacturing. If the raw text remains noisy, everything downstream becomes less accurate."
+          }
+        }
+      },
+      {
+        "id": "math",
+        "name": "Mathematics",
+        "summary": "Mathematics is the foundation that allows language to be represented, compared, transformed, and measured numerically.",
+        "meaning": "Machines do not understand words directly; they operate on numbers. This means language must eventually be represented through vectors, matrices, probabilities, and similarity measures. Concepts such as dot product, cosine similarity, matrix multiplication, and statistical distributions help models determine how close two words or sentences are, how much importance a feature has, and how one representation transforms into another.",
+        "why": "Modern AI is impossible without mathematics. Whether you are working with Bag of Words, embeddings, neural networks, or transformers, everything depends on numerical representation and transformation. Mathematics is what turns language into something computable. It is the hidden engine under NLP, ML, ANN, deep learning, and LLMs.",
+        "topics": [
+          "Vectors",
+          "Matrices",
+          "Linear Algebra",
+          "Dot Product",
+          "Cosine Similarity",
+          "Distance Metrics",
+          "Probability",
+          "Statistics"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "A = [1, 2, 3]\nB = [4, 5, 6]\n\ndot = sum(a * b for a, b in zip(A, B))\nprint(dot)\n\n# Output: 32",
+            "explain": "This example shows the dot product between two vectors. Dot product is one of the core operations used in many ML and NLP systems. It helps compare vectors, compute similarity, and drive neural computations."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Language → Numbers\n\nword  → vector\nsentence → matrix\nsimilarity → cosine score",
+            "explain": "Use this to explain that mathematics is not separate from NLP. It is the invisible layer that lets the machine compare meaning, calculate similarity, and build model-ready structures."
+          }
+        }
+      },
+      {
+        "id": "features",
+        "name": "Feature Representation",
+        "summary": "Feature Representation is the stage where processed text is converted into structured numeric features that a model can learn from.",
+        "meaning": "There are many ways to represent text numerically. Traditional techniques include One-Hot Encoding, Bag of Words, and TF-IDF. Modern techniques include embeddings, sentence embeddings, and contextual embeddings. The central question at this stage is: how should we encode text so that the model can capture useful patterns? A poor representation weakens learning. A strong representation improves performance, similarity matching, clustering, and reasoning.",
+        "why": "This stage matters because ML models do not learn from raw text; they learn from features. If your text representation loses meaning or context, the model becomes weak. Good feature representation is often the difference between a basic system and a powerful one.",
+        "topics": [
+          "One-Hot Encoding",
+          "Bag of Words",
+          "TF-IDF",
+          "Vocabulary",
+          "Embeddings",
+          "Sentence Embeddings",
+          "Contextual Embeddings"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "vocab = [\"car\", \"engine\", \"battery\", \"overheating\"]\ntokens = [\"car\", \"engine\", \"overheating\"]\n\nvector = [1 if word in tokens else 0 for word in vocab]\nprint(vector)\n\n# Output:\n# [1, 1, 0, 1]",
+            "explain": "This is a simple Bag of Words style feature vector. It marks whether a word from the defined vocabulary appears in the sentence. While simple, this approach ignores order and deeper meaning."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Ask:\nHow do we turn text into something the model can learn from?\n\nAnswer:\nBy building feature representations.",
+            "explain": "Use this to show that feature engineering is the bridge between text processing and learning. The representation you choose determines what the model can and cannot notice."
+          }
+        }
+      },
+      {
+        "id": "ml",
+        "name": "Machine Learning",
+        "summary": "Machine Learning is the stage where the system begins learning patterns from the features extracted from text.",
+        "meaning": "Once text has been converted into numeric features, a machine learning model can use those features to classify, predict, or cluster data. For example, a model can learn that 'engine overheating' often maps to 'engine issue', while 'battery not charging' maps to 'electrical issue'. Machine learning can be supervised, unsupervised, or semi-supervised depending on the type of data and labels available.",
+        "why": "This stage matters because it turns representation into intelligence. Until this point, the system is mostly preparing the data. Machine learning is where the model starts discovering patterns, making predictions, and creating usable outputs such as classification labels, anomaly detection, recommendations, or clustering groups.",
+        "topics": [
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Classification",
+          "Regression",
+          "Clustering",
+          "Training",
+          "Evaluation"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "training_example_1 = (\"engine overheating\", \"engine issue\")\ntraining_example_2 = (\"battery not charging\", \"electrical issue\")\n\nprint(training_example_1)\nprint(training_example_2)",
+            "explain": "This is a simplified view of supervised learning. The model sees input-output pairs and learns a mapping from the text representation to a label."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Representation + Labels\n        ↓\nPattern Learning\n        ↓\nPrediction",
+            "explain": "Explain that machine learning is the point where the system stops only storing data and starts learning behavior from it."
+          }
+        }
+      },
+      {
+        "id": "ann",
+        "name": "ANN",
+        "summary": "Artificial Neural Networks learn complex patterns by combining inputs through weighted mathematical operations across multiple connected units called neurons.",
+        "meaning": "A neural network is inspired by the idea of connected processing units. Each neuron takes inputs, multiplies them by weights, adds a bias, and then applies an activation function. Stacked together, these layers allow the model to learn nonlinear patterns that simpler ML algorithms may miss. This is one of the key bridges between classical machine learning and modern deep learning systems.",
+        "why": "ANNs matter because real-world language patterns are often not simple or linear. Human language has ambiguity, context shifts, and layered meaning. Neural networks are better at learning richer relationships than many traditional ML models, especially when enough data is available.",
+        "topics": [
+          "Neurons",
+          "Weights",
+          "Bias",
+          "Activation Function",
+          "Forward Propagation",
+          "Backpropagation",
+          "Loss Function",
+          "Hidden Layers"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "x1, x2, x3 = 1, 0, 1\nw1, w2, w3 = 0.8, 0.2, 0.9\nb = 0.1\n\nz = x1*w1 + x2*w2 + x3*w3 + b\nprint(z)",
+            "explain": "This example shows the core computation of a neuron: weighted sum plus bias. In larger neural networks, many such neurons operate together across layers."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Neuron logic:\nInput × Weight\n      + Bias\n      ↓\n Activation",
+            "explain": "Use this to explain that an ANN is not magic. It is repeated weighted computation across many connected units, trained to reduce prediction error."
+          }
+        }
+      },
+      {
+        "id": "transformers",
+        "name": "Transformers",
+        "summary": "Transformers are the modern neural architecture that made large-scale language understanding and generation practical.",
+        "meaning": "Transformers use attention mechanisms to decide which words or tokens matter most to each other in a sequence. Unlike older sequence models that processed text step by step, transformers can look across the whole sequence more efficiently and in parallel. They use self-attention, multi-head attention, positional encoding, and stacked layers to build strong contextual understanding.",
+        "why": "This stage matters because most modern LLMs are built on transformers. They solved many limitations of earlier NLP architectures and enabled better context understanding, larger training scale, and more powerful generation. Without transformers, modern systems like GPT and LLaMA would not work the way they do.",
+        "topics": [
+          "Attention",
+          "Self Attention",
+          "Multi Head Attention",
+          "Positional Encoding",
+          "Context",
+          "Sequence Modeling"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "# Conceptual transformer step\nQ = \"query vectors\"\nK = \"key vectors\"\nV = \"value vectors\"\n\nprint(\"attention(Q, K, V)\")",
+            "explain": "This is a conceptual representation of attention in transformers. The model builds query, key, and value representations and uses them to calculate how strongly each token should attend to others."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Sentence:\n\"The car stopped because the battery was dead\"\n\nKey relation:\ncar ↔ battery ↔ dead",
+            "explain": "Use this to explain that transformers are powerful because they can model long-range contextual relationships between tokens."
+          }
+        }
+      },
+      {
+        "id": "llm",
+        "name": "LLM",
+        "summary": "Large Language Models are transformer-based systems trained on massive text corpora to predict the next token and generate useful language outputs.",
+        "meaning": "LLMs such as GPT and LLaMA learn from enormous amounts of text by repeatedly predicting what token should come next. Over time, they absorb syntax, patterns, facts, associations, reasoning styles, and response structures. At runtime, they generate language token by token based on learned statistical patterns and contextual computation.",
+        "why": "LLMs matter because they are the layer where the system becomes broadly capable: answering questions, summarizing content, generating text, explaining code, and acting as a conversational interface. They are the most visible part of modern generative AI systems.",
+        "topics": [
+          "GPT",
+          "LLaMA",
+          "Pretraining",
+          "Next Token Prediction",
+          "Inference",
+          "Parameters",
+          "Training Data"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "prompt = \"Engine overheating can be caused by\"\nprint(prompt)\n\n# The model predicts likely next tokens from here.",
+            "explain": "This example illustrates the next-token prediction idea. During training and inference, the model estimates what token is most likely to come next given the context."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "LLM flow:\nTokens\n→ Embeddings\n→ Transformer Layers\n→ Probability\n→ Next Token",
+            "explain": "Use this to show the class that an LLM response is generated step by step, token by token, through learned probability and contextual reasoning."
+          }
+        }
+      },
+      {
+        "id": "assistant",
+        "name": "AI Assistant",
+        "summary": "The AI Assistant layer is where the language model is combined with prompts, context, formatting, and workflow logic to solve a real-world task.",
+        "meaning": "A raw language model is powerful but generic. To make it useful in enterprise scenarios, it must be guided using structured prompts, knowledge sources, response formats, retrieval, business rules, and task-specific workflows. For example, a vehicle support assistant may always respond with Problem, Possible Causes, and Recommended Action.",
+        "why": "This stage matters because this is what end users and businesses actually interact with. It turns a language model into a usable product. It is the application layer where AI becomes practical, repeatable, and valuable.",
+        "topics": [
+          "Prompt Engineering",
+          "Context Injection",
+          "Knowledge Retrieval",
+          "Formatting",
+          "Automation",
+          "Workflow"
+        ],
+        "tabs": {
+          "example": {
+            "label": "Example",
+            "code": "user_query = \"My car engine is overheating\"\n\nprompt = \"\"\"\nYou are an automobile support assistant.\nRespond with:\n1. Problem\n2. Possible Causes\n3. Recommended Action\n\"\"\"\n\nprint(user_query)\nprint(prompt)",
+            "explain": "This example shows how an LLM becomes an assistant through prompt design. The prompt constrains the model's behavior and helps produce structured, useful, and business-ready responses."
+          },
+          "workshop": {
+            "label": "Workshop Point",
+            "code": "Raw LLM\n   +\nPrompt\n   +\nContext\n   +\nWorkflow\n   =\nAI Assistant",
+            "explain": "Use this as the final teaching conclusion: a useful assistant is not just the model, but the model plus structure, guidance, and business logic."
+          }
+        }
+      }
+    ]
+  }

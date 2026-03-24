@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Teaching Mode</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --line:#d7deea;
+      --text:#152033;
+      --muted:#607089;
+      --accent:#4b3fcf;
+      --accent-soft:#f3f1ff;
+      --chip:#f7f6ff;
+      --chip-border:#cfc8ff;
+      --shadow:0 10px 28px rgba(15,23,42,0.08);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:20px;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f7f9fd 0%, #eef3fb 100%);
+      color:var(--text);
+    }
+
+    .container{
+      max-width:1550px;
+      margin:auto;
+    }
+
+    .hero{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      margin-bottom:18px;
+    }
+
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:-0.02em;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:280px 1fr 1fr;
+      gap:18px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      min-height:640px;
+    }
+
+    .panel-title{
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .topic-list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .topic-btn{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:13px;
+      font-weight:700;
+      text-align:left;
+      cursor:pointer;
+      transition:0.2s ease;
+    }
+
+    .topic-btn:hover{
+      filter:brightness(0.99);
+    }
+
+    .topic-btn.active{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+
+    .summary{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:14px;
+    }
+
+    .section-block{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+      margin-bottom:14px;
+    }
+
+    .section-title{
+      font-size:17px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .section-text{
+      font-size:14px;
+      line-height:1.8;
+      color:#334155;
+    }
+
+    .topic-chip-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .topic-chip{
+      background:var(--chip);
+      border:1px solid var(--chip-border);
+      color:#3a3570;
+      border-radius:8px;
+      padding:6px 9px;
+      font-size:12px;
+    }
+
+    .mode-tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .mode-tab{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:999px;
+      padding:9px 13px;
+      font-size:12px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .mode-tab.active{
+      background:#1f2d4d;
+      color:#fff;
+      border-color:#1f2d4d;
+    }
+
+    .code-card{
+      background:#08173d;
+      color:#f3f7ff;
+      padding:16px;
+      border-radius:14px;
+      font-family:Consolas, monospace;
+      font-size:13px;
+      min-height:330px;
+      margin-bottom:14px;
+    }
+
+    pre{
+      margin:0;
+      white-space:pre-wrap;
+      line-height:1.7;
+    }
+
+    .mode-explain{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+      color:#334155;
+      font-size:14px;
+      line-height:1.75;
+    }
+
+    .nav-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .nav-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:10px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+      color:var(--text);
+    }
+
+    .nav-btn:hover{
+      background:#f8fbff;
+    }
+
+    .helper{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:8px;
+      line-height:1.6;
+    }
+
+    @media (max-width:1200px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+
+      .panel{
+        min-height:auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <h1>NLP → ML → ANN → Transformers → LLM → AI Assistant</h1>
+      <p>
+        Teaching Mode focuses on one topic at a time. Use the left outline to select the topic, read the concept in the center, and use the right side for Example, Workshop Point, or Mini Exercise.
+      </p>
+    </div>
+
+    <div class="layout">
+
+      <div class="panel">
+        <div class="panel-title">Topic Flow</div>
+        <div class="topic-list" id="topicListNav"></div>
+        <div class="helper">Use Previous / Next below to move through the session like slides.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title" id="conceptTitle">Topic</div>
+        <div class="summary" id="conceptSummary"></div>
+
+        <div class="section-block">
+          <div class="section-title">What it means</div>
+          <div class="section-text" id="conceptMeaning"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">Why it matters in this AI pipeline</div>
+          <div class="section-text" id="conceptWhy"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">Key subtopics</div>
+          <div class="topic-chip-list" id="topicChips"></div>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn" id="prevBtn">← Previous</button>
+          <button class="nav-btn" id="nextBtn">Next →</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Teaching Support</div>
+        <div class="mode-tabs" id="modeTabs"></div>
+
+        <div class="code-card">
+          <pre id="modeContent"></pre>
+        </div>
+
+        <div class="mode-explain" id="modeExplain"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        name: "Human Language",
+        summary: "Human Language is the starting point of the entire AI pipeline.",
+        meaning: "Humans speak and write using grammar, tone, ambiguity, intent, and context. Machines do not directly understand this structure. To a computer, this begins as raw text with no built-in meaning.",
+        why: "Every AI system that works with text, speech, chat, support tickets, or documents begins here. If the user's words are misunderstood at the start, then every later stage becomes weaker.",
+        topics: ["Spoken Language","Written Language","Grammar","Context","Ambiguity","Intent","Semantics"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `sentence = "My car engine is overheating"
+print(sentence)`,
+            explain: "This is raw human text before any NLP processing begins."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Human says:
+"My car engine is overheating"
+
+Machine challenge:
+Understand meaning, intent, and context`,
+            explain: "Use this to explain that the machine first needs to understand input before it can become useful."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+What might "My car is dying" mean?
+
+Possible answers:
+- Battery issue
+- Engine issue
+- Overheating
+- Context-dependent complaint`,
+            explain: "This helps students understand ambiguity in language."
+          }
+        }
+      },
+      {
+        name: "Text Processing",
+        summary: "Text Processing cleans and structures raw language.",
+        meaning: "This stage includes tokenization, lowercasing, stopword removal, punctuation handling, stemming, and lemmatization. The goal is to reduce noise and make text more consistent.",
+        why: "Without text processing, similar inputs written in different ways may look unrelated to the machine. Good preprocessing improves consistency and downstream model quality.",
+        topics: ["Tokenization","Lowercasing","Stopword Removal","Cleaning","Stemming","Lemmatization","N-grams"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `text = "My car engine is overheating!!"
+cleaned = text.lower()
+tokens = cleaned.split()
+
+print(cleaned)
+print(tokens)`,
+            explain: "This shows normalization and basic tokenization."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Raw Text
+→ Cleaning
+→ Lowercasing
+→ Tokenization
+→ Stopword Removal`,
+            explain: "Explain this as preparing raw material before further processing."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Sentence:
+"My car engine is overheating"
+
+Ask students to remove stopwords manually
+and list the important tokens.`,
+            explain: "Students practice identifying meaningful tokens."
+          }
+        }
+      },
+      {
+        name: "Mathematics",
+        summary: "Mathematics turns language into computable structure.",
+        meaning: "Words and sentences eventually become vectors, matrices, probabilities, and similarity scores. Concepts like dot product and cosine similarity help machines measure relationships.",
+        why: "Modern AI cannot operate on plain words. It needs numerical representations and transformations.",
+        topics: ["Vectors","Matrices","Dot Product","Cosine Similarity","Probability","Statistics"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `A = [1, 2, 3]
+B = [4, 5, 6]
+
+dot = sum(a*b for a, b in zip(A, B))
+print(dot)`,
+            explain: "Dot product is one of the basic mathematical operations behind AI systems."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `word → vector
+sentence → matrix
+similarity → score`,
+            explain: "Use this to show that mathematics is the hidden engine beneath NLP and ML."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+Why do computers need vectors
+instead of plain words?`,
+            explain: "This reinforces the idea that machines operate on numbers, not direct meaning."
+          }
+        }
+      },
+      {
+        name: "Feature Representation",
+        summary: "Feature Representation converts processed text into model-ready features.",
+        meaning: "This stage includes Bag of Words, TF-IDF, embeddings, and other numeric representations. It determines how the model 'sees' the text.",
+        why: "Models learn from features, not from raw text directly. Strong representation improves learning quality.",
+        topics: ["Bag of Words","TF-IDF","Embeddings","Vocabulary","Sentence Embeddings"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `vocab = ["car", "engine", "battery", "overheating"]
+tokens = ["car", "engine", "overheating"]
+
+vector = [1 if word in tokens else 0 for word in vocab]
+print(vector)`,
+            explain: "A simple Bag of Words representation."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Question:
+How do we turn text into something the model can learn from?
+
+Answer:
+Feature Representation`,
+            explain: "This is the bridge between text processing and learning."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students to create a small vocabulary
+for:
+"battery low and engine overheating"`,
+            explain: "This helps them understand how feature vectors are built."
+          }
+        }
+      },
+      {
+        name: "Machine Learning",
+        summary: "Machine Learning is where pattern learning begins.",
+        meaning: "Once features exist, a model can classify, cluster, or predict. This is where the system learns from examples and starts making decisions.",
+        why: "This stage turns representation into usable intelligence.",
+        topics: ["Supervised Learning","Unsupervised Learning","Classification","Regression","Clustering","Evaluation"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `training_example_1 = ("engine overheating", "engine issue")
+training_example_2 = ("battery not charging", "electrical issue")`,
+            explain: "A simplified supervised learning example."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Representation + Labels
+        ↓
+Pattern Learning
+        ↓
+Prediction`,
+            explain: "Machine learning maps examples to behavior."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+Which of these is supervised?
+Which is unsupervised?`,
+            explain: "Good for quick concept distinction."
+          }
+        }
+      },
+      {
+        name: "ANN",
+        summary: "Artificial Neural Networks learn complex nonlinear patterns.",
+        meaning: "ANNs combine weighted inputs with bias and activation across connected layers. This allows richer learning than many traditional models.",
+        why: "Language patterns are rarely simple. ANN helps model deeper relationships.",
+        topics: ["Neurons","Weights","Bias","Activation","Forward Propagation","Backpropagation"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `x1, x2, x3 = 1, 0, 1
+w1, w2, w3 = 0.8, 0.2, 0.9
+b = 0.1
+
+z = x1*w1 + x2*w2 + x3*w3 + b
+print(z)`,
+            explain: "A neuron computes weighted sum plus bias."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Input × Weight
+   + Bias
+     ↓
+ Activation`,
+            explain: "Use this as the simplest ANN mental model."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+What happens if activation is removed?`,
+            explain: "This introduces the idea of nonlinearity."
+          }
+        }
+      },
+      {
+        name: "Transformers",
+        summary: "Transformers are the architecture behind modern language models.",
+        meaning: "Transformers use self-attention and positional encoding to understand token relationships across the sequence.",
+        why: "They solved many major limitations of earlier NLP architectures and enabled large-scale language modeling.",
+        topics: ["Attention","Self Attention","Multi-Head Attention","Positional Encoding","Context"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `Q = "query vectors"
+K = "key vectors"
+V = "value vectors"
+
+print("attention(Q, K, V)")`,
+            explain: "A conceptual representation of transformer attention."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Sentence:
+"The car stopped because the battery was dead"
+
+Important relation:
+car ↔ battery ↔ dead`,
+            explain: "Transformers capture important contextual relationships."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+Which word should pay attention to "dead"?`,
+            explain: "This helps them reason about attention."
+          }
+        }
+      },
+      {
+        name: "LLM",
+        summary: "Large Language Models are transformer-based systems trained at huge scale.",
+        meaning: "LLMs learn by predicting the next token over very large datasets. This gives them broad language ability.",
+        why: "LLMs are the layer where systems become capable of answering, generating, explaining, and summarizing.",
+        topics: ["GPT","LLaMA","Next Token Prediction","Inference","Training Data","Parameters"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `prompt = "Engine overheating can be caused by"
+print(prompt)`,
+            explain: "The model predicts likely next tokens from the prompt."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Tokens
+→ Embeddings
+→ Transformer Layers
+→ Probability
+→ Next Token`,
+            explain: "A compact flow of how generation works."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students:
+Why does an LLM not generate
+the whole sentence at once?`,
+            explain: "This reinforces token-by-token generation."
+          }
+        }
+      },
+      {
+        name: "AI Assistant",
+        summary: "The AI Assistant layer turns the model into a usable product.",
+        meaning: "A useful assistant combines the LLM with prompts, context, formatting, retrieval, and workflow logic.",
+        why: "This is the business-facing layer that users actually interact with.",
+        topics: ["Prompt Engineering","Context Injection","Knowledge Retrieval","Formatting","Automation","Workflow"],
+        modes: {
+          example: {
+            label: "Example",
+            content: `user_query = "My car engine is overheating"
+
+prompt = """
+You are an automobile support assistant.
+Respond with:
+1. Problem
+2. Possible Causes
+3. Recommended Action
+"""`,
+            explain: "Prompting gives the assistant structure and usefulness."
+          },
+          workshop: {
+            label: "Workshop Point",
+            content: `Raw LLM
+   +
+Prompt
+   +
+Context
+   +
+Workflow
+   =
+AI Assistant`,
+            explain: "This is the final enterprise-ready mental model."
+          },
+          exercise: {
+            label: "Mini Exercise",
+            content: `Ask students to design a prompt
+for a vehicle support assistant.`,
+            explain: "This directly connects concept to practical workshop work."
+          }
+        }
+      }
+    ];
+
+    let selectedIndex = 0;
+    let activeMode = "example";
+
+    const topicListNav = document.getElementById("topicListNav");
+    const conceptTitle = document.getElementById("conceptTitle");
+    const conceptSummary = document.getElementById("conceptSummary");
+    const conceptMeaning = document.getElementById("conceptMeaning");
+    const conceptWhy = document.getElementById("conceptWhy");
+    const topicChips = document.getElementById("topicChips");
+    const modeTabs = document.getElementById("modeTabs");
+    const modeContent = document.getElementById("modeContent");
+    const modeExplain = document.getElementById("modeExplain");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function renderTopicNav(){
+      topicListNav.innerHTML = "";
+
+      stages.forEach((stage, index) => {
+        const btn = document.createElement("button");
+        btn.className = "topic-btn" + (index === selectedIndex ? " active" : "");
+        btn.innerText = stage.name;
+        btn.onclick = () => {
+          selectedIndex = index;
+          activeMode = "example";
+          renderAll();
+        };
+        topicListNav.appendChild(btn);
+      });
+    }
+
+    function renderConcept(){
+      const stage = stages[selectedIndex];
+      conceptTitle.innerText = stage.name;
+      conceptSummary.innerText = stage.summary;
+      conceptMeaning.innerText = stage.meaning;
+      conceptWhy.innerText = stage.why;
+
+      topicChips.innerHTML = "";
+      stage.topics.forEach(topic => {
+        const chip = document.createElement("div");
+        chip.className = "topic-chip";
+        chip.innerText = topic;
+        topicChips.appendChild(chip);
+      });
+    }
+
+    function renderMode(){
+      const stage = stages[selectedIndex];
+      modeTabs.innerHTML = "";
+
+      Object.keys(stage.modes).forEach(key => {
+        const btn = document.createElement("button");
+        btn.className = "mode-tab" + (key === activeMode ? " active" : "");
+        btn.innerText = stage.modes[key].label;
+        btn.onclick = () => {
+          activeMode = key;
+          renderMode();
+        };
+        modeTabs.appendChild(btn);
+      });
+
+      modeContent.innerText = stage.modes[activeMode].content;
+      modeExplain.innerText = stage.modes[activeMode].explain;
+    }
+
+    function renderAll(){
+      renderTopicNav();
+      renderConcept();
+      renderMode();
+    }
+
+    prevBtn.onclick = () => {
+      if(selectedIndex > 0){
+        selectedIndex--;
+        activeMode = "example";
+        renderAll();
+      }
+    };
+
+    nextBtn.onclick = () => {
+      if(selectedIndex < stages.length - 1){
+        selectedIndex++;
+        activeMode = "example";
+        renderAll();
+      }
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>

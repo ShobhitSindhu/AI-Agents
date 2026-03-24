@@ -1,0 +1,37 @@
+{
+    "caseId": "ENG-001",
+    "problem": "Car lost power and now not starting",
+    "severity": "critical",
+    "vehicleState": "not_starting",
+    "diagnosis": [
+      {
+        "title": "Battery or electrical issue",
+        "confidence": 0.78,
+        "actions": [
+          "Check dashboard lights",
+          "Try one restart only",
+          "Observe if cranking is weak"
+        ]
+      },
+      {
+        "title": "Fuel delivery issue",
+        "confidence": 0.64,
+        "actions": [
+          "Check fuel level",
+          "Recall if power dropped suddenly",
+          "Avoid repeated ignition attempts"
+        ]
+      },
+      {
+        "title": "Engine sensor or ECU fault",
+        "confidence": 0.52,
+        "actions": [
+          "Check warning lights",
+          "Do not drive further",
+          "Arrange diagnostic scan"
+        ]
+      }
+    ],
+    "advice": "Do not attempt to drive. Arrange roadside assistance or towing for inspection.",
+    "towRequired": true
+  }

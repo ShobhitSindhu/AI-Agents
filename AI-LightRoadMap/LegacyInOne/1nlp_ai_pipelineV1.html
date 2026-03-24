@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NLP → AI Assistant Pipeline</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6fb;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+.left{
+width:40%;
+background:white;
+border-right:1px solid #ddd;
+overflow:auto;
+padding:20px;
+}
+
+.right{
+flex:1;
+padding:30px;
+}
+
+.node{
+border:1px solid #ddd;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+cursor:pointer;
+background:white;
+}
+
+.node:hover{
+background:#eef3ff;
+}
+
+.branch{
+margin-left:25px;
+display:none;
+}
+
+.branch div{
+padding:6px;
+}
+
+.title{
+font-weight:bold;
+font-size:18px;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="title">AI Pipeline</div>
+
+<div class="node" onclick="toggle('human')">Human Language</div>
+<div id="human" class="branch">
+<div>Spoken Language</div>
+<div>Written Language</div>
+<div>Grammar</div>
+<div>Context</div>
+<div>Ambiguity</div>
+<div>Synonyms / Semantics</div>
+</div>
+
+<div class="node" onclick="toggle('nlp')">Text Processing (NLP Basics)</div>
+<div id="nlp" class="branch">
+<div>Tokenization</div>
+<div>Stopwords</div>
+<div>Cleaning</div>
+<div>Stemming</div>
+<div>Lemmatization</div>
+<div>N-grams</div>
+</div>
+
+<div class="node" onclick="toggle('math')">Mathematics</div>
+<div id="math" class="branch">
+<div>Vectors</div>
+<div>Matrices</div>
+<div>Dot Product</div>
+<div>Cosine Similarity</div>
+<div>Probability</div>
+<div>Statistics</div>
+</div>
+
+<div class="node" onclick="toggle('features')">Feature Representation</div>
+<div id="features" class="branch">
+<div>One-Hot Encoding</div>
+<div>Bag of Words</div>
+<div>TF-IDF</div>
+<div>Word Embeddings</div>
+<div>Sentence Embeddings</div>
+</div>
+
+<div class="node" onclick="toggle('ml')">Machine Learning</div>
+<div id="ml" class="branch">
+<div>Classification</div>
+<div>Regression</div>
+<div>Clustering</div>
+<div>Supervised Learning</div>
+<div>Unsupervised Learning</div>
+</div>
+
+<div class="node" onclick="toggle('ann')">Artificial Neural Networks</div>
+<div id="ann" class="branch">
+<div>Neurons</div>
+<div>Weights</div>
+<div>Bias</div>
+<div>Activation Function</div>
+<div>Hidden Layers</div>
+<div>Backpropagation</div>
+</div>
+
+<div class="node" onclick="toggle('deep')">Deep Learning</div>
+<div id="deep" class="branch">
+<div>Deep Neural Networks</div>
+<div>Representation Learning</div>
+<div>Sequence Models</div>
+<div>RNN</div>
+<div>LSTM</div>
+<div>GRU</div>
+</div>
+
+<div class="node" onclick="toggle('transformers')">Transformers</div>
+<div id="transformers" class="branch">
+<div>Attention Mechanism</div>
+<div>Self Attention</div>
+<div>Multi-Head Attention</div>
+<div>Positional Encoding</div>
+<div>Context Learning</div>
+</div>
+
+<div class="node" onclick="toggle('llm')">Large Language Models</div>
+<div id="llm" class="branch">
+<div>GPT</div>
+<div>LLaMA</div>
+<div>Mistral</div>
+<div>BERT</div>
+<div>Billions of Parameters</div>
+<div>Next Token Prediction</div>
+</div>
+
+<div class="node" onclick="toggle('assistant')">AI Assistant</div>
+<div id="assistant" class="branch">
+<div>Prompt Engineering</div>
+<div>Context Injection</div>
+<div>Knowledge Retrieval</div>
+<div>Response Generation</div>
+<div>Vehicle Support Query Engine</div>
+</div>
+
+</div>
+
+<div class="right">
+
+<h2>How Modern AI Systems Work</h2>
+
+<p>
+
+Language → NLP → Mathematics → Machine Learning → Neural Networks → Transformers → LLM → AI Application
+
+</p>
+
+<p>
+
+When a user writes:
+
+</p>
+
+<pre>
+"My car engine is overheating"
+</pre>
+
+<p>
+
+The system performs:
+
+</p>
+
+<pre>
+Sentence
+ ↓
+Tokenization
+ ↓
+Vector Embedding
+ ↓
+Transformer Attention
+ ↓
+LLM Prediction
+ ↓
+AI Assistant Response
+</pre>
+
+<p>
+
+This pipeline explains how modern AI assistants like GPT and LLaMA work internally.
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function toggle(id){
+
+let element = document.getElementById(id);
+
+if(element.style.display === "block")
+element.style.display = "none";
+else
+element.style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>

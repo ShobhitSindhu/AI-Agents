@@ -1,0 +1,55 @@
+{
+    "stageId": "machine-learning",
+  
+    "title": "Machine Learning",
+  
+    "intro": "Machine learning enables computers to learn patterns from data instead of relying on explicit rules. Once data is converted into numerical features, machine learning models can be trained to recognize patterns and make predictions.",
+  
+    "meaning": "Machine learning models analyze relationships between input features and outcomes. By training on historical data, these models can classify problems, predict outcomes, and detect patterns that humans might miss.",
+  
+    "importance": "Machine learning is the core engine that turns data into intelligent behavior. It enables systems to automatically categorize problems, predict failures, recommend actions, and continuously improve from new data.",
+  
+    "subtopics": [
+      "training data",
+      "supervised learning",
+      "unsupervised learning",
+      "classification",
+      "regression",
+      "model evaluation",
+      "overfitting and generalization"
+    ],
+  
+    "topicFlow": [
+      "feature matrix",
+      "training dataset",
+      "select algorithm",
+      "train model",
+      "evaluate accuracy",
+      "generate predictions"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Automobile Issue Classification",
+        "text": "Using historical service records, a machine learning model can learn to classify customer complaints into categories such as engine issue, brake issue, or electrical problem."
+      },
+  
+      "code-demo": {
+        "title": "Training a Classifier",
+        "text": "Example Python: Use scikit-learn to train a classification model that predicts vehicle issue categories based on complaint text features."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Create a small dataset of 10 vehicle complaints and manually classify them into categories such as engine, brakes, or transmission."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Build a simple machine learning model using Python and scikit-learn that predicts the category of a vehicle complaint."
+      }
+  
+    }
+  
+  }

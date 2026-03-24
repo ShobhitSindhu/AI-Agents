@@ -1,0 +1,81 @@
+{
+    "pipelineId": "ai-core-pipeline",
+    "pipelineTitle": "AI Core Learning Pipeline",
+    "version": "1.0",
+    "defaultDomain": "MerchAutoMobile",
+    "defaultStageId": "human-language",
+    "stages": [
+      {
+        "id": "human-language",
+        "order": 1,
+        "label": "Human Language",
+        "shortLabel": "Language",
+        "fileName": "01-human-language.json",
+        "description": "Understand raw human communication, intent, ambiguity, grammar, and context before machine processing begins."
+      },
+      {
+        "id": "text-processing",
+        "order": 2,
+        "label": "Text Processing",
+        "shortLabel": "Text",
+        "fileName": "02-text-processing.json",
+        "description": "Clean, normalize, tokenize, and prepare raw text so that downstream AI systems can use it reliably."
+      },
+      {
+        "id": "mathematics",
+        "order": 3,
+        "label": "Mathematics",
+        "shortLabel": "Math",
+        "fileName": "03-mathematics.json",
+        "description": "Build the mathematical foundation needed for vectors, probabilities, similarity, optimization, and model behavior."
+      },
+      {
+        "id": "feature-representation",
+        "order": 4,
+        "label": "Feature Representation",
+        "shortLabel": "Features",
+        "fileName": "04-feature-representation.json",
+        "description": "Convert cleaned input into structured numerical or semantic representations such as vectors, embeddings, and feature sets."
+      },
+      {
+        "id": "machine-learning",
+        "order": 5,
+        "label": "Machine Learning",
+        "shortLabel": "ML",
+        "fileName": "05-machine-learning.json",
+        "description": "Train systems to learn from examples, identify patterns, and make predictions or classifications from features."
+      },
+      {
+        "id": "ann",
+        "order": 6,
+        "label": "Artificial Neural Networks",
+        "shortLabel": "ANN",
+        "fileName": "06-ann.json",
+        "description": "Use layered neural structures to learn complex nonlinear relationships from structured inputs."
+      },
+      {
+        "id": "transformers",
+        "order": 7,
+        "label": "Transformers",
+        "shortLabel": "Transformers",
+        "fileName": "07-transformers.json",
+        "description": "Understand attention-based architectures that capture context better than traditional sequence models."
+      },
+      {
+        "id": "llm",
+        "order": 8,
+        "label": "Large Language Models",
+        "shortLabel": "LLM",
+        "fileName": "08-llm.json",
+        "description": "Apply large pretrained transformer models for reasoning, generation, summarization, and task completion."
+      },
+      {
+        "id": "ai-assistant",
+        "order": 9,
+        "label": "AI Assistant",
+        "shortLabel": "Assistant",
+        "fileName": "09-ai-assistant.json",
+        "description": "Combine all prior stages into a domain-aware AI assistant capable of useful end-to-end interaction."
+      }
+    ]
+  }

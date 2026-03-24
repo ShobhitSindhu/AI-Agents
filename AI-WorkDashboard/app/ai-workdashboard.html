@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI WorkDashboard</title>
+
+<link rel="stylesheet" href="./ai-workdashboard.css">
+
+</head>
+
+<body>
+
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
+
+<header class="app-header">
+
+    <div class="header-left">
+        <h1>AI WorkDashboard</h1>
+        <span id="domainTitle">Domain : MerchAutoMobile</span>
+    </div>
+
+    <div class="header-right">
+        <button id="btnPrevStage">◀ Previous</button>
+        <button id="btnNextStage">Next ▶</button>
+    </div>
+
+</header>
+
+
+<!-- ================================================= -->
+<!-- STAGE PIPELINE -->
+<!-- ================================================= -->
+
+<section class="stage-pipeline" id="stagePipeline">
+
+    <button class="stage-chip" data-stage="human-language">Human Language</button>
+
+    <button class="stage-chip" data-stage="text-processing">Text Processing</button>
+
+    <button class="stage-chip" data-stage="mathematics">Mathematics</button>
+
+    <button class="stage-chip" data-stage="feature-representation">Feature Representation</button>
+
+    <button class="stage-chip" data-stage="machine-learning">Machine Learning</button>
+
+    <button class="stage-chip" data-stage="ann">ANN</button>
+
+    <button class="stage-chip" data-stage="transformers">Transformers</button>
+
+    <button class="stage-chip" data-stage="llm">LLM</button>
+
+    <button class="stage-chip" data-stage="ai-assistant">AI Assistant</button>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- MAIN DASHBOARD AREA -->
+<!-- ================================================= -->
+
+<div class="dashboard-container">
+
+
+
+
+<!-- ================================================= -->
+<!-- LEFT PANEL : TOPIC FLOW -->
+<!-- ================================================= -->
+
+<aside class="left-panel">
+
+    <h3>Topic Flow</h3>
+
+    <div id="topicFlowList">
+
+        <!-- dynamically populated -->
+
+    </div>
+
+</aside>
+
+
+
+
+<!-- ================================================= -->
+<!-- CENTER PANEL : STAGE CONTENT -->
+<!-- ================================================= -->
+
+<main class="center-panel">
+
+    <h2 id="stageTitle">Stage Title</h2>
+
+    <p id="stageIntro"></p>
+
+
+    <section class="concept-section">
+
+        <h3>What it means</h3>
+
+        <p id="conceptMeaning"></p>
+
+    </section>
+
+
+
+    <section class="importance-section">
+
+        <h3>Why it matters in this AI pipeline</h3>
+
+        <p id="conceptImportance"></p>
+
+    </section>
+
+
+
+    <section class="subtopics-section">
+
+        <h3>Key Subtopics</h3>
+
+        <div id="subtopicTags">
+
+            <!-- tags inserted dynamically -->
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+
+
+<!-- ================================================= -->
+<!-- RIGHT PANEL : SUPPORT -->
+<!-- ================================================= -->
+
+<aside class="right-panel">
+
+    <h3>Support Panel</h3>
+
+
+    <!-- SUPPORT TABS -->
+
+    <div class="support-tabs">
+
+        <button class="support-tab active" data-tab="example">Example</button>
+
+        <button class="support-tab" data-tab="code-demo">Code Demo</button>
+
+        <button class="support-tab" data-tab="mini-exercise">Mini Exercise</button>
+
+        <button class="support-tab" data-tab="workshop">Workshop</button>
+
+    </div>
+
+
+    <div class="support-content">
+
+        <h4 id="supportTitle"></h4>
+
+        <p id="supportText"></p>
+
+    </div>
+
+</aside>
+
+
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- FOOTER -->
+<!-- ================================================= -->
+
+<footer class="app-footer">
+
+    <span>AI WorkDashboard • Domain Driven AI Learning System</span>
+
+</footer>
+
+
+
+<!-- ================================================= -->
+<!-- SCRIPT -->
+<!-- ================================================= -->
+
+<script type="module" src="./ai-workdashboard.js"></script>
+
+</body>
+
+</html>

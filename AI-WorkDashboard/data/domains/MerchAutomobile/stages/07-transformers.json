@@ -1,0 +1,55 @@
+{
+    "stageId": "transformers",
+  
+    "title": "Transformers",
+  
+    "intro": "Transformers are deep learning architectures designed to understand relationships between words in a sequence. They revolutionized natural language processing by enabling models to understand context and long-range dependencies.",
+  
+    "meaning": "Transformers use an attention mechanism that allows each word in a sentence to consider the importance of every other word. This enables the model to capture meaning, relationships, and context more effectively than previous architectures like RNNs or CNNs.",
+  
+    "importance": "Transformers form the foundation of modern AI systems such as GPT, BERT, and many other large language models. They allow models to process language with remarkable contextual understanding.",
+  
+    "subtopics": [
+      "attention mechanism",
+      "self attention",
+      "query key value",
+      "multi-head attention",
+      "transformer encoder",
+      "transformer decoder",
+      "context representation"
+    ],
+  
+    "topicFlow": [
+      "token embeddings",
+      "attention calculation",
+      "context weighting",
+      "multi-head attention",
+      "transformer layers",
+      "contextual representation"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Context Understanding Example",
+        "text": "In the sentence 'The car battery died because it was old', the word 'it' refers to the battery. Transformers use attention to understand this relationship."
+      },
+  
+      "code-demo": {
+        "title": "Transformer Example",
+        "text": "Using libraries such as HuggingFace Transformers, we can load pretrained transformer models and process vehicle complaint text."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Take a vehicle complaint sentence and identify how each word might influence the meaning of the others."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Use a pretrained transformer model to analyze automobile complaint text and extract contextual meaning."
+      }
+  
+    }
+  
+  }

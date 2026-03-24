@@ -1,0 +1,54 @@
+{
+    "stageId": "feature-representation",
+  
+    "title": "Feature Representation",
+  
+    "intro": "After mathematical representation is understood, the next step is converting processed text and data into structured numerical features that machine learning models can learn from.",
+  
+    "meaning": "Feature representation transforms raw information into measurable signals. Words, sentences, and records become vectors or embeddings that represent meaning and relationships in numerical form.",
+  
+    "importance": "Machine learning algorithms cannot learn from raw text or raw records. They require well-designed features that represent the important characteristics of the data. Good feature representation dramatically improves model performance.",
+  
+    "subtopics": [
+      "bag of words",
+      "tf-idf",
+      "vector representation",
+      "word embeddings",
+      "sentence embeddings",
+      "feature scaling"
+    ],
+  
+    "topicFlow": [
+      "processed tokens",
+      "build vocabulary",
+      "create bag-of-words",
+      "generate TF-IDF features",
+      "create embeddings",
+      "prepare feature matrix"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Automobile Complaint Features",
+        "text": "Complaint: 'engine overheating while driving'. Features might include words like engine, overheating, driving represented as numeric vectors."
+      },
+  
+      "code-demo": {
+        "title": "Feature Vector Example",
+        "text": "Using Python libraries such as scikit-learn, we can convert complaint text into TF-IDF feature vectors."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Take 5 vehicle complaints and manually list their keywords. Create a simple bag-of-words representation."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Write a Python script that converts automobile service complaints into TF-IDF vectors using scikit-learn."
+      }
+  
+    }
+  
+  }

@@ -1,0 +1,408 @@
+/*
+---------------------------------------------------------
+AI WorkDashboard
+Main Stylesheet
+---------------------------------------------------------
+Location:
+MYPYTHONLEARN/AI-Workbench/AI-WorkDashboard/app/ai-workdashboard.css
+---------------------------------------------------------
+*/
+
+/* =======================================================
+   RESET / BASE
+======================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #0f172a;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* =======================================================
+   PAGE WRAPPER
+======================================================= */
+
+.app-header,
+.stage-pipeline,
+.dashboard-container,
+.app-footer {
+    width: min(1400px, calc(100% - 32px));
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =======================================================
+   HEADER
+======================================================= */
+
+.app-header {
+    margin-top: 20px;
+    margin-bottom: 14px;
+    padding: 20px 24px;
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-left h1 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#domainTitle {
+    display: inline-block;
+    font-size: 14px;
+    color: #475569;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-right button {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.header-right button:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+/* =======================================================
+   TOP PIPELINE
+======================================================= */
+
+.stage-pipeline {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.stage-chip {
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
+    color: #312e81;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.stage-chip:hover {
+    background: #e0e7ff;
+    transform: translateY(-1px);
+}
+
+.stage-chip.completed {
+    background: #e7f7ee;
+    border: 1px solid #22c55e;
+    color: #166534;
+}
+
+.stage-chip.active {
+    background: #4f46e5;
+    border: 1px solid #4f46e5;
+    color: #ffffff;
+}
+
+/* =======================================================
+   MAIN DASHBOARD LAYOUT
+======================================================= */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 0.88fr) 430px;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+
+/* =======================================================
+   PANELS
+======================================================= */
+
+.left-panel,
+.center-panel,
+.right-panel {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    padding: 20px 16px 18px 16px;
+}
+
+.left-panel h3,
+.right-panel h3 {
+    margin: 0 0 14px 0;
+    padding-top: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+.center-panel h2 {
+    margin: 0 0 10px 0;
+    padding-top: 2px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+#stageIntro {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #475569;
+}
+
+/* =======================================================
+   LEFT PANEL / TOPIC FLOW
+======================================================= */
+
+#topicFlowList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-flow-item {
+    padding: 12px 14px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.topic-flow-item:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+/* =======================================================
+   CENTER PANEL / CONTENT CARDS
+======================================================= */
+
+.concept-section,
+.importance-section,
+.subtopics-section {
+    border: 1px solid #dbe4f0;
+    border-radius: 14px;
+    background: #fcfdff;
+    padding: 14px 14px;
+    margin-bottom: 12px;
+}
+
+.concept-section h3,
+.importance-section h3,
+.subtopics-section h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#conceptMeaning,
+#conceptImportance {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1e293b;
+}
+
+#subtopicTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.subtopic-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    border: 1px solid #dbe4f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =======================================================
+   RIGHT PANEL / SUPPORT
+======================================================= */
+
+.support-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.support-tab {
+    border: 1px solid #c7d2fe;
+    background: #eef2ff;
+    color: #312e81;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.support-tab:hover {
+    background: #e0e7ff;
+}
+
+.support-tab.active {
+    background: #1e3a8a;
+    border-color: #1e3a8a;
+    color: #ffffff;
+}
+
+.support-content {
+    border: 1px solid #dbe4f0;
+    border-radius: 18px;
+    background: #f8fafc;
+    padding: 18px;
+}
+
+#supportTitle {
+    margin: 0 0 12px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#supportText {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #1e293b;
+    white-space: pre-line;
+}
+
+/* =======================================================
+   FOOTER
+======================================================= */
+
+.app-footer {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    color: #475569;
+    font-size: 14px;
+}
+
+/* =======================================================
+   RESPONSIVE
+======================================================= */
+
+@media (max-width: 1180px) {
+    .dashboard-container {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .right-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 860px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel,
+    .center-panel,
+    .right-panel {
+        padding: 18px 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .app-header,
+    .stage-pipeline,
+    .dashboard-container,
+    .app-footer {
+        width: min(100% - 16px, 1400px);
+    }
+
+    .header-left h1 {
+        font-size: 20px;
+    }
+
+    .center-panel h2 {
+        font-size: 20px;
+    }
+
+    .stage-chip,
+    .support-tab {
+        width: 100%;
+        justify-content: center;
+    }
+}
+.right-panel {
+    min-height: 520px;
+}
+
+.support-content {
+    min-height: 360px;
+}

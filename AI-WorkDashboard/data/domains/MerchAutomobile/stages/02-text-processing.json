@@ -1,0 +1,54 @@
+{
+    "stageId": "text-processing",
+  
+    "title": "Text Processing",
+  
+    "intro": "After capturing raw human language, the AI system must convert messy real-world text into clean structured data that machines can understand.",
+  
+    "meaning": "Text processing removes noise, normalizes language, and breaks sentences into structured units such as tokens or words. This prepares the data for feature extraction and machine learning.",
+  
+    "importance": "Without proper text processing, machine learning models receive inconsistent and noisy input. Cleaning and structuring text ensures reliable training and accurate predictions.",
+  
+    "subtopics": [
+      "text cleaning",
+      "lowercasing",
+      "tokenization",
+      "stopword removal",
+      "punctuation removal",
+      "normalization"
+    ],
+  
+    "topicFlow": [
+      "raw complaint text",
+      "remove punctuation",
+      "convert to lowercase",
+      "remove stopwords",
+      "tokenize words",
+      "prepare structured text"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Example Transformation",
+        "text": "Customer input: 'My CAR engine is making a loud noise!!!' After processing: 'car engine making loud noise'."
+      },
+  
+      "code-demo": {
+        "title": "Basic Text Cleaning Example",
+        "text": "Example Python: Convert text to lowercase, remove punctuation, and split words into tokens."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Take 5 customer vehicle complaints and manually clean the text by removing punctuation and converting to lowercase."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Build a small Python script that cleans automobile complaint text and produces tokens."
+      }
+  
+    }
+  
+  }

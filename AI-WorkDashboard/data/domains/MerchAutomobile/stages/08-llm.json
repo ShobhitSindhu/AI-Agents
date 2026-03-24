@@ -1,0 +1,55 @@
+{
+    "stageId": "llm",
+  
+    "title": "Large Language Models",
+  
+    "intro": "Large Language Models (LLMs) are transformer-based AI systems trained on massive datasets to understand and generate human language. They can answer questions, summarize information, and assist with complex reasoning tasks.",
+  
+    "meaning": "LLMs learn statistical patterns in language by training on enormous text corpora. Through this process they develop the ability to predict words, understand context, and generate meaningful responses.",
+  
+    "importance": "Large Language Models enable conversational AI systems, intelligent assistants, automated support tools, and many other applications. They represent the current frontier of natural language AI.",
+  
+    "subtopics": [
+      "language modeling",
+      "pretraining",
+      "fine tuning",
+      "prompt engineering",
+      "context windows",
+      "token prediction",
+      "generative AI"
+    ],
+  
+    "topicFlow": [
+      "transformer architecture",
+      "large scale training",
+      "token prediction",
+      "context understanding",
+      "response generation",
+      "task adaptation"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Automobile Support AI",
+        "text": "A large language model can read a customer complaint and generate a helpful diagnostic explanation or troubleshooting steps."
+      },
+  
+      "code-demo": {
+        "title": "LLM API Example",
+        "text": "Use an LLM API to send a vehicle complaint and receive a diagnostic response from the model."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Write a prompt that asks an AI model to diagnose a vehicle issue based on a customer complaint."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Design a prompt template that helps an LLM assist customers with vehicle troubleshooting."
+      }
+  
+    }
+  
+  }

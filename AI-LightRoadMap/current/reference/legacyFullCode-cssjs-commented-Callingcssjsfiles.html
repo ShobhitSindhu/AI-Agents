@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning Pipeline</title>
+  <base href="../">
+  <link rel="stylesheet" href="ai-light-roadmap.css">
+
+<!-- #region CSS Style moved to seperate file  -->
+<!--   if you want CSS Style here *** remove this line line-start-CSS-Style to where ever line-end-CSS-Style is written  
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --line:#d7deea;
+      --text:#152033;
+      --muted:#607089;
+      --accent:#4b3fcf;
+      --accent-soft:#f3f1ff;
+      --chip:#f7f6ff;
+      --chip-border:#cfc8ff;
+      --tree-line:#6a63d1;
+      --shadow:0 10px 28px rgba(15,23,42,0.08);
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      padding:22px 16px;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f7f9fd 0%, #eef3fb 100%);
+      color:var(--text);
+    }
+
+    .container{
+      width:98%;
+      max-width:1900px;
+      margin:auto;
+    }
+
+    h1{
+      font-size:34px;
+      margin:0 0 6px 0;
+      letter-spacing:-0.02em;
+      font-weight:800;
+      color:#1b2a4a;
+    }
+
+    .subtitle{
+      color:#3a4b68;
+      font-size:16px;
+      line-height:1.7;
+      margin-bottom:14px;
+      font-weight:600;
+      letter-spacing:0.02em;
+    }
+
+    .teacher-note{
+      margin-top:14px;
+      margin-bottom:28px;
+      padding:16px 18px;
+      border:1px solid #d7deea;
+      background:linear-gradient(180deg,#f3f1ff 0%, #f8f9ff 100%);
+      border-radius:14px;
+      color:#4a5b75;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .tree-card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:18px 8px 18px 8px;
+      margin-top:20px;
+      margin-bottom:28px;
+      overflow-x:auto;
+    }
+
+    .tree-title{
+      font-size:24px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .tree-subtitle{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      margin-bottom:18px;
+    }
+
+    .pipeline-row{
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+      flex-wrap:nowrap;
+      min-width:max-content;
+      padding-bottom:6px;
+    }
+
+    .pipeline-node-group{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      position:relative;
+      flex:0 0 auto;
+    }
+
+    .pipeline-node{
+      border:1px solid #c9c2f0;
+      background:linear-gradient(180deg,#f6f4ff 0%, #ece9ff 100%);
+      color:#2a2550;
+      border-radius:8px;
+      padding:5px 2px;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+      white-space:nowrap;
+      display:flex;
+      align-items:center;
+      gap:4px;
+      transition:all 0.2s ease;
+    }
+
+    .pipeline-node:hover{
+      transform:translateY(-1px);
+      box-shadow:0 4px 12px rgba(75,63,207,0.15);
+    }
+
+    .pipeline-node.active{
+      background:linear-gradient(180deg,#4b3fcf 0%, #3c32b2 100%);
+      color:#fff;
+      border-color:#4b3fcf;
+      box-shadow:0 6px 16px rgba(75,63,207,0.35);
+    }
+
+    .pipeline-arrow{
+      font-size:14px;
+      color:#5c5c8a;
+      padding-top:5px;
+      flex:0 0 auto;
+      font-weight:700;
+      margin:0 2px;
+    }
+
+    .caret{
+      font-size:11px;
+      width:10px;
+      text-align:center;
+    }
+
+    .inline-children{
+      margin-top:10px;
+      display:none;
+      flex-direction:column;
+      align-items:flex-start;
+      position:relative;
+      padding-left:18px;
+      width:max-content;
+      min-width:0;
+    }
+
+    .inline-children.open{
+      display:flex;
+    }
+
+    .inline-children::before{
+      content:"";
+      position:absolute;
+      left:8px;
+      top:0;
+      bottom:10px;
+      width:2px;
+      background:var(--tree-line);
+      border-radius:999px;
+    }
+
+    .inline-child-wrap{
+      position:relative;
+      margin:3px 0;
+      width:100%;
+    }
+
+    .inline-child-wrap::before{
+      content:"";
+      position:absolute;
+      left:-10px;
+      top:50%;
+      width:8px;
+      height:2px;
+      background:var(--tree-line);
+      transform:translateY(-50%);
+    }
+
+    .inline-child{
+      border:1px solid var(--chip-border);
+      background:var(--chip);
+      border-radius:6px;
+      padding:4px 10px;
+      font-size:10px;
+      color:#3a3570;
+      line-height:1.3;
+      width:100%;
+      min-width:0;
+      white-space:nowrap;
+      box-sizing:border-box;
+    }
+
+    .branch-caption{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .panel-area{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:18px 16px;
+    }
+    .panel-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+
+    .panel-header h2{
+      margin:0;
+    }
+
+    .panel-content{
+      display:block;
+    }
+
+    .panel-content.collapsed{
+      display:none;
+    }
+
+    .collapse-btn{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:999px;
+      padding:8px 14px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+
+    .collapse-btn:hover{
+      filter:brightness(0.99);
+    }
+
+    .panel h2{
+      margin:0 0 10px 0;
+      font-size:28px;
+      letter-spacing:-0.02em;
+    }
+
+    .summary{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+
+    .section-block{
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+      margin-bottom:15px;
+    }
+
+    .section-title{
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .section-text{
+      font-size:15px;
+      line-height:1.8;
+      color:#334155;
+    }
+
+    .topic-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .topic-chip{
+      display:inline-block;
+      background:var(--accent-soft);
+      padding:6px 9px;
+      border-radius:8px;
+      font-size:12px;
+      border:1px solid var(--chip-border);
+      color:#3a3570;
+    }
+
+    .code-tabs{
+      display:flex;
+      gap:10px;
+      margin:8px 0 16px 0;
+      flex-wrap:wrap;
+    }
+
+    .code-tab{
+      border:1px solid #c9c2f0;
+      background:var(--accent-soft);
+      color:#2a2550;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .code-tab.active{
+      background:#1f2d4d;
+      color:#fff;
+      border-color:#1f2d4d;
+    }
+
+    .code-card{
+      background:#08173d;
+      color:#f3f7ff;
+      padding:18px;
+      border-radius:14px;
+      font-family:Consolas, monospace;
+      font-size:13px;
+      min-height:280px;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    pre{
+      white-space:pre-wrap;
+      margin:0;
+      line-height:1.75;
+    }
+
+    .code-explain{
+      margin-top:16px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fbfdff;
+      color:#334155;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .nav-row{
+      margin-top:16px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .nav-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:12px;
+      padding:10px 14px;
+      cursor:pointer;
+      font-weight:700;
+      color:var(--text);
+    }
+
+    .nav-btn:hover{
+      background:#f8fbff;
+    }
+
+    @media (max-width:1100px){
+      .panel-area{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:760px){
+      body{
+        padding:14px;
+      }
+
+      h1{
+        font-size:26px;
+      }
+
+      .panel h2{
+        font-size:24px;
+      }
+
+      .section-text{
+        font-size:14px;
+      }
+    }
+  </style>
+  line-end-CSS-Style and **** remove this line and remove ehere ever  line-start-CSS-Style is written  --> 
+ 
+  <!-- #endregion -->
+
+
+</head>
+<body>
+  <div class="container">
+
+    <h1>AI Intelligence Pipeline</h1>
+
+    <div class="subtitle">
+      Human Language → NLP → Machine Learning → Neural Networks → Transformers → LLM → AI Assistants
+    </div
+
+    <div class="teacher-note">
+      An interactive roadmap showing how raw human language is transformed into intelligent AI assistants through progressive layers of computation, learning, and reasoning.
+    </div>
+    <!-- <div class="teacher-note">
+      Click any stage to expand or collapse it. All stages start collapsed. Expanded stages stay open until you collapse them manually. The left panel explains the concept in depth and the right panel keeps both the practical example and the workshop teaching point.
+    </div> -->
+
+    <div class="tree-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+
+        <div class="tree-title">Interactive Forward Tree View</div>
+      
+        <div style="display:flex;gap:8px;">
+          <button class="collapse-btn" id="expandAllBtn">Expand All</button>
+          <button class="collapse-btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+      
+      </div>
+      <div class="tree-subtitle">Click any stage below. Its related concepts open inline under that stage.</div>
+      <div id="forwardTree"></div>
+      <div class="branch-caption" id="branchCaption"></div>
+    </div>
+
+    <div class="panel-area">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 id="conceptTitle"></h2>
+          <button class="collapse-btn" id="conceptCollapseBtn" type="button">Expand</button>
+        </div>
+    
+        <div class="panel-content collapsed" id="conceptPanelContent">
+          <div class="summary" id="conceptSummary"></div>
+    
+          <div class="section-block">
+            <div class="section-title">What it means</div>
+            <div class="section-text" id="conceptMeaning"></div>
+          </div>
+    
+          <div class="section-block">
+            <div class="section-title">Why it matters in this AI pipeline</div>
+            <div class="section-text" id="conceptWhy"></div>
+          </div>
+    
+          <div class="section-block">
+            <div class="section-title">Expanded topics</div>
+            <div class="topic-list" id="topicList"></div>
+          </div>
+    
+          <div class="nav-row">
+            <button class="nav-btn" id="prevBtn">← Previous</button>
+            <button class="nav-btn" id="nextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+    
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Code / Demo</h2>
+          <button class="collapse-btn" id="codeCollapseBtn" type="button">Expand</button>
+        </div>
+    
+        <div class="panel-content collapsed" id="codePanelContent">
+          <div class="summary">Use the tabs below to switch between a practical example and a workshop explanation point.</div>
+    
+          <div class="code-tabs" id="codeTabs"></div>
+    
+          <div class="code-card">
+            <pre id="codeBlock"></pre>
+          </div>
+    
+          <div class="code-explain" id="codeExplain"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="ai-light-roadmap.js"></script>
+  
+<!-- #region Java script moved to seperate file  -->
+<!--   if you want JS here *** remove this line line-start -script and where ever line-end-script and 
+  <script>
+    const stages = [
+      {
+        id: "human",
+        name: "Human Language",
+        summary: "Human Language is the starting point of the entire AI pipeline. It represents the natural way people communicate through words, grammar, meaning, tone, and context.",
+        meaning: "Humans speak and write using language that is rich, flexible, and often ambiguous. A sentence may contain direct meaning, implied meaning, emotional tone, and contextual dependency. For example, the sentence 'My car is dying' may not literally mean death; it may suggest a battery problem, engine issue, or emotional exaggeration. Machines cannot directly understand this human form. To a computer, language is initially just raw text or symbols with no built-in meaning.",
+        why: "This stage matters because every AI system that works with text, chat, speech, support queries, or documents begins here. If the system does not capture the user's words correctly, or if it misunderstands intent, then every later stage becomes weaker. In enterprise AI systems, bad input understanding leads to bad search, bad classification, bad reasoning, and poor final responses.",
+        topics: ["Spoken Language","Written Language","Grammar","Context","Ambiguity","Semantics","Intent","Meaning"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `sentence = "My car engine is overheating"
+print(sentence)
+
+# At this point the machine only sees raw text.
+# It does not yet understand context, intent, or meaning.`,
+            explain: "This example shows raw human language before any NLP processing begins. The text is still unstructured from the machine's point of view. The system has not yet tokenized it, cleaned it, converted it into vectors, or inferred the user's actual problem."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Human says:
+"My car engine is overheating"
+
+Machine challenge:
+Understand meaning, intent, and context`,
+            explain: "Use this to explain that the first challenge in AI is not generation, but understanding. Humans interpret language naturally; machines require many structured steps before meaning becomes computable."
+          }
+        }
+      },
+      {
+        id: "nlp",
+        name: "Text Processing",
+        summary: "Text Processing is the stage where raw language is cleaned, standardized, and broken into smaller usable parts so that machines can begin working with it.",
+        meaning: "This stage includes tokenization, stopword removal, lowercasing, punctuation removal, stemming, and lemmatization. The goal is to reduce noise and extract the most meaningful textual units. For example, the sentence 'My car engine is overheating!!' may become tokens like ['car', 'engine', 'overheating']. This stage transforms messy human language into structured input suitable for mathematical and machine learning operations.",
+        why: "Without text processing, the same meaning written in slightly different ways would appear completely different to the machine. For example, 'Engine overheating', 'engine Overheating', and 'ENGINE overheating!!' may all look different unless normalized. This stage improves consistency, reduces noise, and increases the quality of the features used in later ML or deep learning models.",
+        topics: ["Tokenization","Stopword Removal","Lowercasing","Cleaning","Punctuation Removal","Stemming","Lemmatization","Sentence Segmentation","N-grams"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `text = "My car engine is overheating!!"
+
+cleaned = text.lower()
+tokens = cleaned.split()
+
+print(cleaned)
+print(tokens)
+
+# Output:
+# my car engine is overheating!!
+# ['my', 'car', 'engine', 'is', 'overheating!!']`,
+            explain: "This simple example demonstrates the beginning of text processing. First we normalize by converting to lowercase. Then we tokenize by splitting into word units. In real NLP systems, additional steps such as punctuation removal, stopword filtering, stemming, and lemmatization are also performed."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Think like a preprocessing pipeline:
+
+Raw text
+→ Cleaning
+→ Lowercasing
+→ Tokenization
+→ Stopword removal
+→ Root-word normalization`,
+            explain: "Explain to learners that text processing is like preparing raw material before manufacturing. If the raw text remains noisy, everything downstream becomes less accurate."
+          }
+        }
+      },
+      {
+        id: "math",
+        name: "Mathematics",
+        summary: "Mathematics is the foundation that allows language to be represented, compared, transformed, and measured numerically.",
+        meaning: "Machines do not understand words directly; they operate on numbers. This means language must eventually be represented through vectors, matrices, probabilities, and similarity measures. Concepts such as dot product, cosine similarity, matrix multiplication, and statistical distributions help models determine how close two words or sentences are, how much importance a feature has, and how one representation transforms into another.",
+        why: "Modern AI is impossible without mathematics. Whether you are working with Bag of Words, embeddings, neural networks, or transformers, everything depends on numerical representation and transformation. Mathematics is what turns language into something computable. It is the hidden engine under NLP, ML, ANN, deep learning, and LLMs.",
+        topics: ["Vectors","Matrices","Linear Algebra","Dot Product","Cosine Similarity","Distance Metrics","Probability","Statistics"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `A = [1, 2, 3]
+B = [4, 5, 6]
+
+dot = sum(a * b for a, b in zip(A, B))
+print(dot)
+
+# Output: 32`,
+            explain: "This example shows the dot product between two vectors. Dot product is one of the core operations used in many ML and NLP systems. It helps compare vectors, compute similarity, and drive neural computations."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Language → Numbers
+
+word  → vector
+sentence → matrix
+similarity → cosine score`,
+            explain: "Use this to explain that mathematics is not separate from NLP. It is the invisible layer that lets the machine compare meaning, calculate similarity, and build model-ready structures."
+          }
+        }
+      },
+      {
+        id: "features",
+        name: "Feature Representation",
+        summary: "Feature Representation is the stage where processed text is converted into structured numeric features that a model can learn from.",
+        meaning: "There are many ways to represent text numerically. Traditional techniques include One-Hot Encoding, Bag of Words, and TF-IDF. Modern techniques include embeddings, sentence embeddings, and contextual embeddings. The central question at this stage is: how should we encode text so that the model can capture useful patterns? A poor representation weakens learning. A strong representation improves performance, similarity matching, clustering, and reasoning.",
+        why: "This stage matters because ML models do not learn from raw text; they learn from features. If your text representation loses meaning or context, the model becomes weak. Good feature representation is often the difference between a basic system and a powerful one.",
+        topics: ["One-Hot Encoding","Bag of Words","TF-IDF","Vocabulary","Embeddings","Sentence Embeddings","Contextual Embeddings"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `vocab = ["car", "engine", "battery", "overheating"]
+tokens = ["car", "engine", "overheating"]
+
+vector = [1 if word in tokens else 0 for word in vocab]
+print(vector)
+
+# Output:
+# [1, 1, 0, 1]`,
+            explain: "This is a simple Bag of Words style feature vector. It marks whether a word from the defined vocabulary appears in the sentence. While simple, this approach ignores order and deeper meaning."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Ask:
+How do we turn text into something the model can learn from?
+
+Answer:
+By building feature representations.`,
+            explain: "Use this to show that feature engineering is the bridge between text processing and learning. The representation you choose determines what the model can and cannot notice."
+          }
+        }
+      },
+      {
+        id: "ml",
+        name: "Machine Learning",
+        summary: "Machine Learning is the stage where the system begins learning patterns from the features extracted from text.",
+        meaning: "Once text has been converted into numeric features, a machine learning model can use those features to classify, predict, or cluster data. For example, a model can learn that 'engine overheating' often maps to 'engine issue', while 'battery not charging' maps to 'electrical issue'. Machine learning can be supervised, unsupervised, or semi-supervised depending on the type of data and labels available.",
+        why: "This stage matters because it turns representation into intelligence. Until this point, the system is mostly preparing the data. Machine learning is where the model starts discovering patterns, making predictions, and creating usable outputs such as classification labels, anomaly detection, recommendations, or clustering groups.",
+        topics: ["Supervised Learning","Unsupervised Learning","Classification","Regression","Clustering","Training","Evaluation"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `training_example_1 = ("engine overheating", "engine issue")
+training_example_2 = ("battery not charging", "electrical issue")
+
+print(training_example_1)
+print(training_example_2)`,
+            explain: "This is a simplified view of supervised learning. The model sees input-output pairs and learns a mapping from the text representation to a label."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Representation + Labels
+        ↓
+Pattern Learning
+        ↓
+Prediction`,
+            explain: "Explain that machine learning is the point where the system stops only storing data and starts learning behavior from it."
+          }
+        }
+      },
+      {
+        id: "ann",
+        name: "ANN",
+        summary: "Artificial Neural Networks learn complex patterns by combining inputs through weighted mathematical operations across multiple connected units called neurons.",
+        meaning: "A neural network is inspired by the idea of connected processing units. Each neuron takes inputs, multiplies them by weights, adds a bias, and then applies an activation function. Stacked together, these layers allow the model to learn nonlinear patterns that simpler ML algorithms may miss. This is one of the key bridges between classical machine learning and modern deep learning systems.",
+        why: "ANNs matter because real-world language patterns are often not simple or linear. Human language has ambiguity, context shifts, and layered meaning. Neural networks are better at learning richer relationships than many traditional ML models, especially when enough data is available.",
+        topics: ["Neurons","Weights","Bias","Activation Function","Forward Propagation","Backpropagation","Loss Function","Hidden Layers"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `x1, x2, x3 = 1, 0, 1
+w1, w2, w3 = 0.8, 0.2, 0.9
+b = 0.1
+
+z = x1*w1 + x2*w2 + x3*w3 + b
+print(z)`,
+            explain: "This example shows the core computation of a neuron: weighted sum plus bias. In larger neural networks, many such neurons operate together across layers."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Neuron logic:
+Input × Weight
+      + Bias
+      ↓
+ Activation`,
+            explain: "Use this to explain that an ANN is not magic. It is repeated weighted computation across many connected units, trained to reduce prediction error."
+          }
+        }
+      },
+      {
+        id: "transformers",
+        name: "Transformers",
+        summary: "Transformers are the modern neural architecture that made large-scale language understanding and generation practical.",
+        meaning: "Transformers use attention mechanisms to decide which words or tokens matter most to each other in a sequence. Unlike older sequence models that processed text step by step, transformers can look across the whole sequence more efficiently and in parallel. They use self-attention, multi-head attention, positional encoding, and stacked layers to build strong contextual understanding.",
+        why: "This stage matters because most modern LLMs are built on transformers. They solved many limitations of earlier NLP architectures and enabled better context understanding, larger training scale, and more powerful generation. Without transformers, modern systems like GPT and LLaMA would not work the way they do.",
+        topics: ["Attention","Self Attention","Multi Head Attention","Positional Encoding","Context","Sequence Modeling"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `# Conceptual transformer step
+Q = "query vectors"
+K = "key vectors"
+V = "value vectors"
+
+print("attention(Q, K, V)")`,
+            explain: "This is a conceptual representation of attention in transformers. The model builds query, key, and value representations and uses them to calculate how strongly each token should attend to others."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Sentence:
+"The car stopped because the battery was dead"
+
+Key relation:
+car ↔ battery ↔ dead`,
+            explain: "Use this to explain that transformers are powerful because they can model long-range contextual relationships between tokens."
+          }
+        }
+      },
+      {
+        id: "llm",
+        name: "LLM",
+        summary: "Large Language Models are transformer-based systems trained on massive text corpora to predict the next token and generate useful language outputs.",
+        meaning: "LLMs such as GPT and LLaMA learn from enormous amounts of text by repeatedly predicting what token should come next. Over time, they absorb syntax, patterns, facts, associations, reasoning styles, and response structures. At runtime, they generate language token by token based on learned statistical patterns and contextual computation.",
+        why: "LLMs matter because they are the layer where the system becomes broadly capable: answering questions, summarizing content, generating text, explaining code, and acting as a conversational interface. They are the most visible part of modern generative AI systems.",
+        topics: ["GPT","LLaMA","Pretraining","Next Token Prediction","Inference","Parameters","Training Data"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `prompt = "Engine overheating can be caused by"
+print(prompt)
+
+# The model predicts likely next tokens from here.`,
+            explain: "This example illustrates the next-token prediction idea. During training and inference, the model estimates what token is most likely to come next given the context."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `LLM flow:
+Tokens
+→ Embeddings
+→ Transformer Layers
+→ Probability
+→ Next Token`,
+            explain: "Use this to show the class that an LLM response is generated step by step, token by token, through learned probability and contextual reasoning."
+          }
+        }
+      },
+      {
+        id: "assistant",
+        name: "AI Assistant",
+        summary: "The AI Assistant layer is where the language model is combined with prompts, context, formatting, and workflow logic to solve a real-world task.",
+        meaning: "A raw language model is powerful but generic. To make it useful in enterprise scenarios, it must be guided using structured prompts, knowledge sources, response formats, retrieval, business rules, and task-specific workflows. For example, a vehicle support assistant may always respond with Problem, Possible Causes, and Recommended Action.",
+        why: "This stage matters because this is what end users and businesses actually interact with. It turns a language model into a usable product. It is the application layer where AI becomes practical, repeatable, and valuable.",
+        topics: ["Prompt Engineering","Context Injection","Knowledge Retrieval","Formatting","Automation","Workflow"],
+        tabs: {
+          example: {
+            label: "Example",
+            code: `user_query = "My car engine is overheating"
+
+prompt = """
+You are an automobile support assistant.
+Respond with:
+1. Problem
+2. Possible Causes
+3. Recommended Action
+"""
+
+print(user_query)
+print(prompt)`,
+            explain: "This example shows how an LLM becomes an assistant through prompt design. The prompt constrains the model's behavior and helps produce structured, useful, and business-ready responses."
+          },
+          workshop: {
+            label: "Workshop Point",
+            code: `Raw LLM
+   +
+Prompt
+   +
+Context
+   +
+Workflow
+   =
+AI Assistant`,
+            explain: "Use this as the final teaching conclusion: a useful assistant is not just the model, but the model plus structure, guidance, and business logic."
+          }
+        }
+      }
+    ];
+
+    let selectedIndex = 0;
+    let activeTab = "example";
+
+    const expandedState = {};
+    stages.forEach(s => expandedState[s.id] = false);
+
+    const forwardTree = document.getElementById("forwardTree");
+    const branchCaption = document.getElementById("branchCaption");
+    const conceptTitle = document.getElementById("conceptTitle");
+    const conceptSummary = document.getElementById("conceptSummary");
+    const conceptMeaning = document.getElementById("conceptMeaning");
+    const conceptWhy = document.getElementById("conceptWhy");
+    const topicList = document.getElementById("topicList");
+    const codeTabs = document.getElementById("codeTabs");
+    const codeBlock = document.getElementById("codeBlock");
+    const codeExplain = document.getElementById("codeExplain");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+    
+    const conceptPanelContent = document.getElementById("conceptPanelContent");
+    const codePanelContent = document.getElementById("codePanelContent");
+    const conceptCollapseBtn = document.getElementById("conceptCollapseBtn");
+    const codeCollapseBtn = document.getElementById("codeCollapseBtn");
+
+    
+
+    function togglePanel(panelEl, buttonEl){
+      if(!panelEl || !buttonEl) return;
+
+      panelEl.classList.toggle("collapsed");
+      buttonEl.textContent = panelEl.classList.contains("collapsed") ? "Expand" : "Collapse";
+    }
+
+    function toggleStage(index){
+      const stage = stages[index];
+      expandedState[stage.id] = !expandedState[stage.id];
+      selectedIndex = index;
+      activeTab = "example";
+      renderAll();
+    }
+
+    function renderTree(){
+      let html = `<div class="pipeline-row">`;
+
+      stages.forEach((stage,index)=>{
+        const expanded = expandedState[stage.id];
+        const selected = index === selectedIndex;
+
+        html += `
+          <div class="pipeline-node-group">
+            <button class="pipeline-node ${selected ? 'active' : ''}" onclick="toggleStage(${index})">
+              <span>${stage.name}</span>
+              <span class="caret">${expanded ? '▾' : '▸'}</span>
+            </button>
+
+            <div class="inline-children ${expanded ? 'open' : ''}">
+              ${stage.topics.map(topic => `
+                <div class="inline-child-wrap">
+                  <div class="inline-child">${topic}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        if(index < stages.length - 1){
+          html += `<div class="pipeline-arrow">→</div>`;
+        }
+      });
+
+      html += `</div>`;
+      forwardTree.innerHTML = html;
+      branchCaption.innerText = stages[selectedIndex].name + " is the currently selected stage. Expanded nodes stay open until collapsed.";
+    }
+
+    function renderConcept(){
+      const stage = stages[selectedIndex];
+
+      conceptTitle.innerText = stage.name;
+      conceptSummary.innerText = stage.summary;
+      conceptMeaning.innerText = stage.meaning;
+      conceptWhy.innerText = stage.why;
+
+      topicList.innerHTML = "";
+      stage.topics.forEach(t=>{
+        const el = document.createElement("div");
+        el.className = "topic-chip";
+        el.innerText = t;
+        topicList.appendChild(el);
+      });
+    }
+
+    function renderCode(){
+      const stage = stages[selectedIndex];
+      const tabData = stage.tabs[activeTab];
+
+      codeTabs.innerHTML = "";
+
+      Object.keys(stage.tabs).forEach(key=>{
+        const btn = document.createElement("button");
+        btn.className = "code-tab" + (key === activeTab ? " active" : "");
+        btn.innerText = stage.tabs[key].label;
+        btn.onclick = () => {
+          activeTab = key;
+          renderCode();
+        };
+        codeTabs.appendChild(btn);
+      });
+
+      codeBlock.innerText = tabData.code;
+      codeExplain.innerText = tabData.explain;
+    }
+
+    function renderAll(){
+      renderTree();
+      renderConcept();
+      renderCode();
+    }
+
+    prevBtn.onclick = () => {
+      if(selectedIndex > 0){
+        selectedIndex--;
+        activeTab = "example";
+        renderAll();
+      }
+    };
+
+    nextBtn.onclick = () => {
+      if(selectedIndex < stages.length - 1){
+        selectedIndex++;
+        activeTab = "example";
+        renderAll();
+      }
+    };
+    if (conceptCollapseBtn) {
+      conceptCollapseBtn.addEventListener("click", function () {
+      togglePanel(conceptPanelContent, conceptCollapseBtn);
+      });
+}
+
+if (codeCollapseBtn) {
+    codeCollapseBtn.addEventListener("click", function () {
+      togglePanel(codePanelContent, codeCollapseBtn);
+      });
+}
+
+expandAllBtn.onclick = () => {
+
+stages.forEach(stage => {
+  expandedState[stage.id] = true;
+});
+
+renderTree();
+
+};
+
+collapseAllBtn.onclick = () => {
+
+stages.forEach(stage => {
+  expandedState[stage.id] = false;
+});
+
+renderTree();
+
+};
+
+
+    renderAll();
+  </script>
+   line-end-script and **** remove this line --> 
+ 
+<!-- #endregion -->
+</body>
+</html>

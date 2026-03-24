@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP to AI Assistant Teaching Dashboard</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --line: #d7deea;
+      --text: #152033;
+      --muted: #607089;
+      --accent: #1e293b;
+      --accent-2: #334155;
+      --soft: #eef3fb;
+      --card: #fbfcfe;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f7f9fd 0%, #eef3fb 100%);
+      color: var(--text);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 24px 20px 28px;
+      overflow-y: auto;
+    }
+
+    .content {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .mini-note {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .pipeline-list {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .pipeline-list::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+      border-radius: 999px;
+    }
+
+    .step-wrap {
+      position: relative;
+      margin-bottom: 14px;
+      padding-left: 18px;
+    }
+
+    .step-wrap::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 3px solid #94a3b8;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .step {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: 0.2s ease;
+      text-align: left;
+    }
+
+    .step:hover { background: #f8fbff; transform: translateX(2px); }
+
+    .step.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .step-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .step-level {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .step.active .step-level { color: #cbd5e1; }
+
+    .toggle {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      color: inherit;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .branches {
+      margin-top: 10px;
+      margin-left: 20px;
+      display: none;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .branches.open { display: block; }
+
+    .branches::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 2px;
+      bottom: 10px;
+      width: 2px;
+      background: #d5deeb;
+    }
+
+    .branch {
+      position: relative;
+      background: #fbfdff;
+      border: 1px solid #e4ebf5;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 13px;
+      color: #334155;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .branch::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      width: 20px;
+      height: 2px;
+      background: #d5deeb;
+      transform: translateY(-50%);
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 900px;
+    }
+
+    .flow-strip {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .flow-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .arrow {
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .detail {
+      color: #334155;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .topic-chip {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .canvas-panel {
+      margin-top: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .canvas-title {
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+
+    .canvas-sub {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px 0 8px;
+    }
+
+    .architecture::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, #d6deea, #94a3b8);
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+
+    .arch-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: 0.2s ease;
+    }
+
+    .arch-box.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    .arch-head {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .arch-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .arch-box.active .arch-sub { color: #cbd5e1; }
+
+    .system-flow {
+      margin-top: 20px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+      .grid { grid-template-columns: 1fr; }
+      .content { padding: 18px; }
+    }
+
+    @media (max-width: 680px) {
+      .topic-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 24px; }
+      .title { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="title">AI Teaching Dashboard</h1>
+      <p class="subtitle">Click each level to expand its branches. The right side shows the deeper explanation and the full architecture view.</p>
+      <div class="mini-note">
+        Best classroom flow: start from <b>Human Language</b>, move down one level at a time, then finish with the architecture diagram below.
+      </div>
+
+      <div class="pipeline-list" id="pipelineList"></div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <h2>NLP → ML → ANN → Transformers → LLM → AI Assistant</h2>
+        <p>
+          This dashboard connects the full teaching journey from raw human language to a real AI application like a Vehicle Support Query Engine. It is designed to help students see how mathematics, machine learning, neural networks, and transformers all work together.
+        </p>
+        <div class="flow-strip" id="flowStrip"></div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h3 id="detailTitle">Human Language</h3>
+          <div class="summary" id="detailSummary"></div>
+          <div class="detail" id="detailText"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Expanded Topics</h3>
+          <div class="summary">These are the sub-concepts under the currently selected level.</div>
+          <div class="topic-grid" id="topicGrid"></div>
+        </div>
+      </section>
+
+      <section class="canvas-panel">
+        <h3 class="canvas-title">One-Screen AI System Architecture</h3>
+        <p class="canvas-sub">
+          This view shows the full vertical learning pipeline. Clicking a stage in the left panel also highlights its position here, so students can connect the micro-level topics with the complete system design.
+        </p>
+
+        <div class="architecture" id="architecture"></div>
+
+        <div class="system-flow">
+<pre>Example user query:
+"My car engine is overheating"
+
+Pipeline:
+Sentence
+  ↓
+Tokenization
+  ↓
+Vector / Embedding Representation
+  ↓
+Transformer Attention
+  ↓
+LLM Pattern Prediction
+  ↓
+AI Assistant Response</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const data = [
+      {
+        id: 'human',
+        level: 'Level 1',
+        name: 'Human Language',
+        summary: 'This is the raw language produced by people before any machine processing begins.',
+        detail: 'Humans naturally understand tone, context, grammar, ambiguity, and meaning. Machines do not. So the very first challenge in AI is to take natural human expression and transform it into something structured enough for computation.',
+        topics: ['Spoken Language', 'Written Language', 'Grammar', 'Context', 'Ambiguity', 'Synonyms / Semantics']
+      },
+      {
+        id: 'nlp',
+        level: 'Level 2',
+        name: 'Text Processing (NLP Basics)',
+        summary: 'This stage cleans, splits, and standardizes text so that later models can use it.',
+        detail: 'Text is cleaned, normalized, and broken into units such as tokens or phrases. Without this step, the same sentence written in slightly different ways would be much harder for the system to interpret consistently.',
+        topics: ['Tokenization', 'Sentence Segmentation', 'Stopword Removal', 'Text Cleaning', 'Lowercasing', 'Punctuation Removal', 'Stemming', 'Lemmatization', 'N-grams']
+      },
+      {
+        id: 'math',
+        level: 'Level 3',
+        name: 'Mathematics',
+        summary: 'Mathematics gives the machine a numerical way to compare and manipulate language.',
+        detail: 'At this point, words and sentences become vectors, matrices, and measurable patterns. Similarity, transformation, distance, and probability all come from mathematics. This is the real engine under modern NLP systems.',
+        topics: ['Vectors', 'Matrices', 'Linear Algebra', 'Dot Product', 'Cosine Similarity', 'Distance Metrics', 'Probability', 'Statistics']
+      },
+      {
+        id: 'features',
+        level: 'Level 4',
+        name: 'Feature Representation',
+        summary: 'Text is converted into usable machine features at this stage.',
+        detail: 'This level answers the question: how exactly do we represent language to a model? Early NLP used counts and sparse vectors. Modern NLP uses dense embeddings that encode richer semantic information.',
+        topics: ['Vocabulary Building', 'One-Hot Encoding', 'Bag of Words', 'TF-IDF', 'Word Embeddings', 'Sentence Embeddings', 'Contextual Embeddings']
+      },
+      {
+        id: 'ml',
+        level: 'Level 5',
+        name: 'Machine Learning',
+        summary: 'Machine learning learns patterns from the numerical representations.',
+        detail: 'Once language is represented numerically, machine learning models can classify, group, predict, and detect patterns. This is where the system starts moving from pure representation into actual learned behavior.',
+        topics: ['Supervised Learning', 'Unsupervised Learning', 'Classification', 'Regression', 'Clustering', 'Feature Engineering', 'Model Training', 'Model Evaluation']
+      },
+      {
+        id: 'ann',
+        level: 'Level 6',
+        name: 'Artificial Neural Networks',
+        summary: 'Neural networks learn more complex and nonlinear patterns than classical ML methods.',
+        detail: 'ANNs combine inputs using weights and bias, apply activation functions, and pass results through layers of neurons. During training, the network adjusts these values so it can better predict or classify future inputs.',
+        topics: ['Neurons', 'Weighted Sum', 'Bias', 'Activation Function', 'Hidden Layers', 'Forward Propagation', 'Backpropagation', 'Loss Functions']
+      },
+      {
+        id: 'deep',
+        level: 'Level 7',
+        name: 'Deep Learning',
+        summary: 'Deep learning stacks many neural layers to learn increasingly abstract representations.',
+        detail: 'As networks become deeper, they can learn hierarchical patterns from text. Instead of only seeing direct features, they begin to detect richer relationships, structures, and sequence-level information.',
+        topics: ['Deep Neural Networks', 'Representation Learning', 'Word Embedding Layers', 'Sequence Models', 'RNN', 'LSTM', 'GRU']
+      },
+      {
+        id: 'transformers',
+        level: 'Level 8',
+        name: 'Transformers',
+        summary: 'Transformers made modern large language models practical and powerful.',
+        detail: 'The transformer architecture uses attention to decide which parts of a sequence matter most to each token. It handles long-range dependencies and context much better than earlier sequence models and can process in parallel.',
+        topics: ['Attention Mechanism', 'Self Attention', 'Multi-Head Attention', 'Positional Encoding', 'Encoder-Decoder Pattern', 'Context Learning', 'Parallel Processing']
+      },
+      {
+        id: 'llm',
+        level: 'Level 9',
+        name: 'Large Language Models',
+        summary: 'LLMs are very large transformer-based systems trained on massive amounts of text.',
+        detail: 'Models like GPT, LLaMA, and Mistral learn language behavior through next-token prediction over enormous datasets. Their size and training enable them to generate responses, summarize, reason, and interact like advanced AI assistants.',
+        topics: ['GPT', 'LLaMA', 'Mistral', 'BERT', 'Massive Training Data', 'Billions of Parameters', 'Next Token Prediction']
+      },
+      {
+        id: 'assistant',
+        level: 'Level 10',
+        name: 'AI Assistant',
+        summary: 'This is the application layer where model capability becomes business value.',
+        detail: 'Here the model is combined with prompts, retrieval, context, and workflow logic to solve a real task. In your training example, this becomes a Vehicle Support Query Engine that answers automotive support questions in a structured way.',
+        topics: ['Prompt Engineering', 'Context Injection', 'Knowledge Retrieval', 'Response Generation', 'Task Automation', 'Vehicle Support Query Engine']
+      }
+    ];
+
+    let selectedId = 'human';
+    const openState = {};
+    data.forEach((item, index) => {
+      openState[item.id] = index === 0;
+    });
+
+    const pipelineList = document.getElementById('pipelineList');
+    const flowStrip = document.getElementById('flowStrip');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailSummary = document.getElementById('detailSummary');
+    const detailText = document.getElementById('detailText');
+    const topicGrid = document.getElementById('topicGrid');
+    const architecture = document.getElementById('architecture');
+
+    function renderFlowStrip() {
+      flowStrip.innerHTML = '';
+      data.forEach((item, index) => {
+        const pill = document.createElement('div');
+        pill.className = 'flow-pill';
+        pill.textContent = item.name;
+        flowStrip.appendChild(pill);
+        if (index < data.length - 1) {
+          const arrow = document.createElement('div');
+          arrow.className = 'arrow';
+          arrow.textContent = '→';
+          flowStrip.appendChild(arrow);
+        }
+      });
+    }
+
+    function renderSidebar() {
+      pipelineList.innerHTML = '';
+
+      data.forEach((item) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'step-wrap';
+
+        const step = document.createElement('button');
+        step.className = 'step' + (selectedId === item.id ? ' active' : '');
+
+        const top = document.createElement('div');
+        top.className = 'step-top';
+
+        const left = document.createElement('div');
+        left.innerHTML = '<div class="step-name">' + item.name + '</div><div class="step-level">' + item.level + '</div>';
+
+        const toggle = document.createElement('div');
+        toggle.className = 'toggle';
+        toggle.textContent = openState[item.id] ? '−' : '+';
+
+        top.appendChild(left);
+        top.appendChild(toggle);
+        step.appendChild(top);
+
+        step.addEventListener('click', () => {
+          selectedId = item.id;
+          openState[item.id] = !openState[item.id];
+          renderAll();
+        });
+
+        const branches = document.createElement('div');
+        branches.className = 'branches' + (openState[item.id] ? ' open' : '');
+
+        item.topics.forEach((topic) => {
+          const branch = document.createElement('div');
+          branch.className = 'branch';
+          branch.textContent = topic;
+          branches.appendChild(branch);
+        });
+
+        wrap.appendChild(step);
+        wrap.appendChild(branches);
+        pipelineList.appendChild(wrap);
+      });
+    }
+
+    function renderDetail() {
+      const item = data.find((x) => x.id === selectedId);
+      detailTitle.textContent = item.name;
+      detailSummary.textContent = item.summary;
+      detailText.textContent = item.detail;
+
+      topicGrid.innerHTML = '';
+      item.topics.forEach((topic) => {
+        const chip = document.createElement('div');
+        chip.className = 'topic-chip';
+        chip.textContent = topic;
+        topicGrid.appendChild(chip);
+      });
+    }
+
+    function renderArchitecture() {
+      architecture.innerHTML = '';
+      data.forEach((item) => {
+        const box = document.createElement('div');
+        box.className = 'arch-box' + (selectedId === item.id ? ' active' : '');
+        box.innerHTML = '<div class="arch-head">' + item.name + '</div><div class="arch-sub">' + item.topics.slice(0, 3).join(' • ') + '</div>';
+        architecture.appendChild(box);
+      });
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderDetail();
+      renderArchitecture();
+    }
+
+    renderFlowStrip();
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+    "stageId": "ai-assistant",
+  
+    "title": "AI Assistant System",
+  
+    "intro": "The AI assistant is the final system that combines all previous stages of the AI pipeline. It uses language understanding, machine learning, and large language models to interact with users and provide intelligent responses.",
+  
+    "meaning": "An AI assistant receives user input, processes it through language understanding models, applies domain knowledge, and generates helpful responses. It may also integrate external data sources and reasoning capabilities.",
+  
+    "importance": "AI assistants represent the real-world application of AI pipelines. They help users solve problems, answer questions, automate tasks, and provide decision support across many industries.",
+  
+    "subtopics": [
+      "prompt engineering",
+      "retrieval augmented generation",
+      "domain knowledge integration",
+      "reasoning workflows",
+      "tool usage",
+      "response generation",
+      "user interaction"
+    ],
+  
+    "topicFlow": [
+      "user input",
+      "language understanding",
+      "context analysis",
+      "knowledge retrieval",
+      "reasoning and inference",
+      "response generation"
+    ],
+  
+    "support": {
+  
+      "example": {
+        "title": "Vehicle Support Assistant",
+        "text": "A customer describes a vehicle issue. The AI assistant analyzes the complaint, retrieves relevant automotive knowledge, and suggests possible solutions."
+      },
+  
+      "code-demo": {
+        "title": "AI Assistant Prompt Example",
+        "text": "Send a vehicle complaint to an LLM using a structured prompt and generate a diagnostic explanation."
+      },
+  
+      "mini-exercise": {
+        "title": "Exercise",
+        "text": "Design a prompt template that helps an AI assistant diagnose vehicle issues from customer complaints."
+      },
+  
+      "workshop": {
+        "title": "Workshop Activity",
+        "text": "Build a prototype AI assistant that receives automobile complaints and returns troubleshooting suggestions."
+      }
+  
+    }
+  
+  }
